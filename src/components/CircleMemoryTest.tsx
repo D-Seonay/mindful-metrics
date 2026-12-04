@@ -220,7 +220,7 @@ const CircleMemoryTest: React.FC = () => {
 
     setHistory((prev) => ({
       ...prev,
-      circleMemory: [newResult, ...(prev.circleMemory || [])].slice(0, 10),
+      circleMemory: [newResult, ...(prev.circleMemory || [])].slice(0, 100),
     }));
 
     if (average > 90) {

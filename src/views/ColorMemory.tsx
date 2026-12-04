@@ -220,7 +220,7 @@ const ColorMemory: React.FC = () => {
 
     setHistory((prev) => ({
       ...prev,
-      colorMemory: [newResult, ...(prev.colorMemory || [])].slice(0, 10),
+      colorMemory: [newResult, ...(prev.colorMemory || [])].slice(0, 100),
     }));
 
     if (score > highScore) {

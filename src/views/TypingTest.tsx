@@ -218,7 +218,7 @@ export default function TypingTest() {
       };
       
       setHistory(prev => {
-        const newTypingHistory = [newResult, ...(prev.typing || [])].slice(0, 10);
+        const newTypingHistory = [newResult, ...(prev.typing || [])].slice(0, 100);
         return {
           ...prev,
           typing: newTypingHistory,

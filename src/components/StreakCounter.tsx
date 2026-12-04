@@ -13,11 +13,11 @@ import { useT } from '@/lib/i18n';
 const translations = {
   en: {
     current: (n: number) => `Current streak: ${n} ${n === 1 ? 'day' : 'days'}!`,
-    comeBack: "Come back tomorrow to keep it going.",
+    comeBack: "Finish the daily challenge each day to keep it going.",
   },
   fr: {
     current: (n: number) => `Série actuelle : ${n} ${n > 1 ? 'jours' : 'jour'} !`,
-    comeBack: "Revenez demain pour continuer.",
+    comeBack: "Terminez le défi du jour chaque jour pour la garder.",
   },
 };
 

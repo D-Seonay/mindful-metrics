@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { LocaleToggle } from '@/components/LocaleToggle';
 import { ChallengeBanner } from '@/components/ResultShare';
+import { DailyBanner } from '@/components/DailyChallenge';
 import { useLocale, useT } from '@/lib/i18n';
 import { getTest, type TestSlug } from '@/lib/tests';
 
@@ -187,6 +188,7 @@ export function Layout({ children }: LayoutProps) {
         </header>
       )}
       <main className={cn("flex-1", !isLandingPage && "pt-16")}>
+        {currentTest && <DailyBanner slug={currentTest.slug} />}
         {currentTest && <ChallengeBanner slug={currentTest.slug} />}
         {children}
       </main>

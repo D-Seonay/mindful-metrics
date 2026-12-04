@@ -102,7 +102,7 @@ const ColorSensitivityTest: React.FC = () => {
       };
       setHistory((prevHistory) => ({
         ...prevHistory,
-        colorSensitivity: [newResult, ...(prevHistory.colorSensitivity || [])].slice(0, 10),
+        colorSensitivity: [newResult, ...(prevHistory.colorSensitivity || [])].slice(0, 100),
       }));
     }
   }, [isGameOver, gameResult, difficulty, setHistory]);

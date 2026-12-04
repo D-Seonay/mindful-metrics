@@ -92,7 +92,7 @@ export default function TimePerceptionTest() {
 
       setHistory(prev => ({
         ...prev,
-        timePerception: [newResult, ...(prev.timePerception || [])].slice(0, 10),
+        timePerception: [newResult, ...(prev.timePerception || [])].slice(0, 100),
       }));
     } else {
       resetGame();
