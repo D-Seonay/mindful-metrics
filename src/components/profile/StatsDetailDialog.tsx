@@ -18,7 +18,19 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { Eye } from "lucide-react";
 import { format } from "date-fns";
-import { fr } from "date-fns/locale";
+import { enUS, fr } from "date-fns/locale";
+import { common, useLocale, useT } from "@/lib/i18n";
+
+const translations = {
+  en: {
+    viewDetails: "View details",
+    noData: "No data recorded yet.",
+  },
+  fr: {
+    viewDetails: "Voir les détails",
+    noData: "Aucune donnée enregistrée.",
+  },
+};
 
 interface Column<T> {
   header: string;
@@ -45,12 +57,17 @@ export function StatsDetailDialog<T extends { id: string; date: string }>({
   columns,
   stats,
 }: StatsDetailDialogProps<T>) {
+  const t = useT(translations);
+  const c = useT(common);
+  const { locale } = useLocale();
+  const dateLocale = locale === "fr" ? fr : enUS;
+
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm" className="w-full mt-2">
           <Eye className="mr-2 h-4 w-4" />
-          Voir détails
+          {t.viewDetails}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col">
@@ -77,7 +94,7 @@ export function StatsDetailDialog<T extends { id: string; date: string }>({
                 <Table>
                     <TableHeader>
                     <TableRow>
-                        <TableHead>Date</TableHead>
+                        <TableHead>{c.date}</TableHead>
                         {columns.map((col, index) => (
                         <TableHead key={index}>{col.header}</TableHead>
                         ))}
@@ -88,7 +105,7 @@ export function StatsDetailDialog<T extends { id: string; date: string }>({
                         data.map((item) => (
                         <TableRow key={item.id}>
                             <TableCell className="text-muted-foreground">
-                            {format(new Date(item.date), "Pp", { locale: fr })}
+                            {format(new Date(item.date), "Pp", { locale: dateLocale })}
                             </TableCell>
                             {columns.map((col, index) => (
                             <TableCell key={index}>{col.accessor(item)}</TableCell>
@@ -101,7 +118,7 @@ export function StatsDetailDialog<T extends { id: string; date: string }>({
                             colSpan={columns.length + 1}
                             className="text-center h-24 text-muted-foreground"
                         >
-                            Aucune donnée enregistrée.
+                            {t.noData}
                         </TableCell>
                         </TableRow>
                     )}

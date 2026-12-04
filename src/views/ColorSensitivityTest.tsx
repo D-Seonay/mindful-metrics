@@ -13,6 +13,8 @@ import { cn } from "@/lib/utils";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { PerformanceHistory, ColorSensitivityResult } from "@/types/history";
 import { RotateCcw, Eye, Shield, Zap } from "lucide-react";
+import { ResultShare } from "@/components/ResultShare";
+import { common, useT } from "@/lib/i18n";
 
 const INITIAL_TIME = 20;
 
@@ -34,6 +36,26 @@ const getGridDimensions = (score: number) => {
 
 type Difficulty = "facile" | "normal" | "difficile";
 
+// The difficulty values are persisted in localStorage: only their labels are translated.
+const translations = {
+  en: {
+    difficulty: "Difficulty",
+    difficultyLabel: { facile: "Easy", normal: "Normal", difficile: "Hard" } as Record<Difficulty, string>,
+    lives: "Lives",
+    hint: "Find the slightly different shade",
+    levelReached: "Level reached",
+    personalBest: "Personal best",
+  },
+  fr: {
+    difficulty: "Difficulté",
+    difficultyLabel: { facile: "Facile", normal: "Normal", difficile: "Difficile" } as Record<Difficulty, string>,
+    lives: "Vies",
+    hint: "Trouvez la nuance légèrement différente",
+    levelReached: "Niveau atteint",
+    personalBest: "Record personnel",
+  },
+};
+
 const ColorSensitivityTest: React.FC = () => {
   const [level, setLevel] = useState(0);
   const [score, setScore] = useState(0);
@@ -53,6 +75,8 @@ const ColorSensitivityTest: React.FC = () => {
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const { toast } = useToast();
+  const t = useT(translations);
+  const c = useT(common);
 
   const [history, setHistory] = useLocalStorage<PerformanceHistory>(
     "performance-history",
@@ -234,7 +258,7 @@ const ColorSensitivityTest: React.FC = () => {
           "flex items-center justify-center gap-2 md:gap-4 mb-6 md:mb-12 p-2 rounded-xl bg-secondary border border-border transition-opacity duration-300",
           isGameStarted ? "opacity-0 pointer-events-none" : "opacity-100"
         )}>
-          <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest px-2 border-r border-border">Difficulty</span>
+          <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest px-2 border-r border-border">{t.difficulty}</span>
           <div className="flex gap-1">
             {(["facile", "normal", "difficile"] as Difficulty[]).map(opt => (
               <Button 
@@ -244,7 +268,7 @@ const ColorSensitivityTest: React.FC = () => {
                 onClick={() => setDifficulty(opt)}
                 className="h-8 px-2 md:px-3 text-[10px] md:text-xs uppercase"
               >
-                {opt}
+                {t.difficultyLabel[opt]}
               </Button>
             ))}
           </div>
@@ -253,14 +277,14 @@ const ColorSensitivityTest: React.FC = () => {
         {/* HUD Stats */}
         <div className="flex justify-between sm:justify-start gap-4 sm:gap-12 mb-4 md:mb-8">
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Level</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.level}</span>
             <span className="text-xl md:text-2xl font-bold tabular-nums">
               {level}
             </span>
           </div>
           <div className="flex flex-col">
             <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">
-              {difficulty === "facile" ? "Lives" : "Time"}
+              {difficulty === "facile" ? t.lives : c.time}
             </span>
             <span className={cn(
               "text-xl md:text-2xl font-bold tabular-nums",
@@ -270,7 +294,7 @@ const ColorSensitivityTest: React.FC = () => {
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Best</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.best}</span>
             <span className="text-xl md:text-2xl font-bold tabular-nums">
               {bestScore}
             </span>
@@ -283,7 +307,7 @@ const ColorSensitivityTest: React.FC = () => {
               className="h-8 px-2 md:px-3 text-[10px] md:text-xs text-muted-foreground hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3 mr-1 md:mr-2" />
-              RESTART
+              {c.restart.toUpperCase()}
             </Button>
           </div>
         </div>
@@ -292,9 +316,9 @@ const ColorSensitivityTest: React.FC = () => {
           {!isGameStarted && !isGameOver && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-background/50 rounded-2xl">
               <Button onClick={startGame} size="lg" className="rounded-full px-8 md:px-12 h-12 md:h-16 text-base md:text-lg uppercase tracking-[0.2em] shadow-2xl">
-                START TEST
+                {c.startTest}
               </Button>
-              <p className="mt-4 md:mt-6 text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest text-center">Find the slightly different shade</p>
+              <p className="mt-4 md:mt-6 text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest text-center">{t.hint}</p>
             </div>
           )}
 
@@ -303,20 +327,21 @@ const ColorSensitivityTest: React.FC = () => {
               <div className="text-center w-full max-w-3xl p-6 sm:p-12">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 items-center mb-8 md:mb-12">
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">Level Reached</div>
+                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.levelReached}</div>
                     <div className="text-4xl sm:text-6xl font-bold text-primary">{gameResult}</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">Difficulty</div>
-                    <div className="text-2xl sm:text-4xl font-bold uppercase">{difficulty}</div>
+                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.difficulty}</div>
+                    <div className="text-2xl sm:text-4xl font-bold uppercase">{t.difficultyLabel[difficulty]}</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">Personal Best</div>
+                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.personalBest}</div>
                     <div className="text-2xl sm:text-4xl font-bold tabular-nums">{bestScore}</div>
                   </div>
                 </div>
-                <Button onClick={startGame} size="lg" className="rounded-full px-8 uppercase tracking-widest">
-                  TRY AGAIN
+                <ResultShare slug="color-vision" score={gameResult} className="mt-10" />
+                <Button onClick={startGame} size="lg" variant="secondary" className="mt-10 rounded-full px-8 uppercase tracking-widest">
+                  {c.tryAgain}
                 </Button>
               </div>
             </div>

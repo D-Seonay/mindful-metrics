@@ -1,6 +1,7 @@
 import { useMemo, useEffect, useState } from 'react';
 import { eachDayOfInterval, subDays, format, isValid, parseISO, startOfWeek } from 'date-fns';
-import { fr } from 'date-fns/locale';
+import { enUS, fr } from 'date-fns/locale';
+import { useLocale, useT } from '@/lib/i18n';
 import { useDailyStreak } from '@/hooks/useDailyStreak';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -8,8 +9,28 @@ import { cn } from '@/lib/utils';
 import { Activity } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile'; // Import useIsMobile
 
+const translations = {
+  en: {
+    title: (days: number) => `Activity (last ${days} days)`,
+    less: "Less",
+    more: "More",
+    dayActivity: (count: number, date: string) =>
+      `${count} ${count === 1 ? 'activity' : 'activities'} on ${date}`,
+  },
+  fr: {
+    title: (days: number) => `Activité (${days} derniers jours)`,
+    less: "Moins",
+    more: "Plus",
+    dayActivity: (count: number, date: string) =>
+      `${count} ${count > 1 ? 'activités' : 'activité'} le ${date}`,
+  },
+};
+
 export function ActivityHeatmap() {
   const { history } = useDailyStreak();
+  const t = useT(translations);
+  const { locale } = useLocale();
+  const dateLocale = locale === 'fr' ? fr : enUS;
   const isMobile = useIsMobile(); // Use the hook
   const [mounted, setMounted] = useState(false);
 
@@ -79,10 +100,10 @@ export function ActivityHeatmap() {
         <div className="flex items-center justify-between">
             <CardTitle className="text-sm md:text-base font-semibold flex items-center gap-2">
                 <Activity className="h-4 w-4" />
-                Activité (Derniers {isMobile ? '90' : '365'} jours)
+                {t.title(isMobile ? 90 : 365)}
             </CardTitle>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <span>Moins</span>
+                <span>{t.less}</span>
                 <div className="flex gap-1">
                     <div className="w-3 h-3 rounded-sm bg-muted/40" />
                     <div className="w-3 h-3 rounded-sm bg-primary/20" />
@@ -90,7 +111,7 @@ export function ActivityHeatmap() {
                     <div className="w-3 h-3 rounded-sm bg-primary/70" />
                     <div className="w-3 h-3 rounded-sm bg-primary" />
                 </div>
-                <span>Plus</span>
+                <span>{t.more}</span>
             </div>
         </div>
       </CardHeader>
@@ -111,7 +132,7 @@ export function ActivityHeatmap() {
                         </TooltipTrigger>
                         <TooltipContent>
                             <p className="text-xs font-medium">
-                                {day.count} activité{day.count > 1 ? 's' : ''} le {format(day.date, 'dd MMM yyyy', { locale: fr })}
+                                {t.dayActivity(day.count, format(day.date, 'PP', { locale: dateLocale }))}
                             </p>
                         </TooltipContent>
                     </Tooltip>

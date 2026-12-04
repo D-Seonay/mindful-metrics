@@ -16,6 +16,38 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/components/ui/use-toast";
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/i18n";
+
+const translations = {
+  en: {
+    title: "Data & danger zone",
+    description: "Export your results or reset your progress.",
+    export: "Export data (JSON)",
+    exportDone: "Export complete",
+    exportDoneDescription: "Your data has been downloaded.",
+    clear: "Delete history",
+    clearDone: "History deleted",
+    clearDoneDescription: "Your performance history has been deleted.",
+    confirmTitle: "Are you absolutely sure?",
+    confirmDescription: "This cannot be undone. It permanently deletes the performance history stored on this device.",
+    cancel: "Cancel",
+    confirm: "Delete history",
+  },
+  fr: {
+    title: "Données et zone de danger",
+    description: "Exportez vos performances ou réinitialisez votre progression.",
+    export: "Exporter les données (JSON)",
+    exportDone: "Export réussi",
+    exportDoneDescription: "Vos données ont été téléchargées.",
+    clear: "Supprimer l'historique",
+    clearDone: "Historique supprimé",
+    clearDoneDescription: "Votre historique de performances a été supprimé.",
+    confirmTitle: "Êtes-vous absolument sûr ?",
+    confirmDescription: "Cette action est irréversible. Elle efface définitivement l'historique de performances stocké sur cet appareil.",
+    cancel: "Annuler",
+    confirm: "Confirmer la suppression",
+  },
+};
 
 const initialHistory: PerformanceHistory = {
   reflex: [],
@@ -31,6 +63,7 @@ const initialHistory: PerformanceHistory = {
 export function DataManagement() {
   const [history, setHistory] = useLocalStorage<PerformanceHistory>('performance-history', initialHistory);
   const { toast } = useToast();
+  const t = useT(translations);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -51,18 +84,18 @@ export function DataManagement() {
     document.body.appendChild(downloadAnchorNode); // required for firefox
     downloadAnchorNode.click();
     downloadAnchorNode.remove();
-    
+
     toast({
-        title: "Export réussi",
-        description: "Vos données ont été téléchargées.",
+        title: t.exportDone,
+        description: t.exportDoneDescription,
     });
   };
 
   const handleClearData = () => {
     setHistory(initialHistory);
     toast({
-        title: "Données effacées",
-        description: "Tout votre historique a été supprimé.",
+        title: t.clearDone,
+        description: t.clearDoneDescription,
         variant: "destructive",
     });
   };
@@ -70,36 +103,36 @@ export function DataManagement() {
   return (
     <Card className="border-destructive/20">
       <CardHeader>
-        <CardTitle className="text-destructive">Zone de Danger & Données</CardTitle>
+        <CardTitle className="text-destructive">{t.title}</CardTitle>
         <CardDescription>
-          Exportez vos performances ou réinitialisez votre progression.
+          {t.description}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-col sm:flex-row gap-4">
             <Button variant="outline" className="flex-1" onClick={handleExport}>
                 <Download className="mr-2 h-4 w-4" />
-                Exporter les données (JSON)
+                {t.export}
             </Button>
 
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button variant="destructive" className="flex-1">
                     <Trash2 className="mr-2 h-4 w-4" />
-                    Supprimer l'historique
+                    {t.clear}
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Êtes-vous absolument sûr ?</AlertDialogTitle>
+                  <AlertDialogTitle>{t.confirmTitle}</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Cette action est irréversible. Cela effacera définitivement votre historique de performances local.
+                    {t.confirmDescription}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Annuler</AlertDialogCancel>
+                  <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
                   <AlertDialogAction onClick={handleClearData} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-                    Confirmer la suppression
+                    {t.confirm}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

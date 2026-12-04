@@ -8,9 +8,22 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useT } from '@/lib/i18n';
+
+const translations = {
+  en: {
+    current: (n: number) => `Current streak: ${n} ${n === 1 ? 'day' : 'days'}!`,
+    comeBack: "Come back tomorrow to keep it going.",
+  },
+  fr: {
+    current: (n: number) => `Série actuelle : ${n} ${n > 1 ? 'jours' : 'jour'} !`,
+    comeBack: "Revenez demain pour continuer.",
+  },
+};
 
 export function StreakCounter() {
   const { streak } = useDailyStreak();
+  const t = useT(translations);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -29,8 +42,8 @@ export function StreakCounter() {
           </div>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Série actuelle : {streak} jour{streak > 1 ? 's' : ''} !</p>
-          <p className="text-xs text-muted-foreground">Revenez demain pour continuer.</p>
+          <p>{t.current(streak)}</p>
+          <p className="text-xs text-muted-foreground">{t.comeBack}</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

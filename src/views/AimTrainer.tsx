@@ -9,6 +9,35 @@ import { useAimGame, GameMode, MovementType } from '@/hooks/useAimGame';
 import { useSoundSystem } from '@/hooks/useSoundSystem';
 import type { PerformanceHistory, AimTrainerResult } from '@/types/history';
 import { RotateCcw, Crosshair, Clock, Move } from 'lucide-react';
+import { ResultShare } from '@/components/ResultShare';
+import { common, useT } from '@/lib/i18n';
+
+const translations = {
+  en: {
+    modeTime: "Time",
+    modePrecision: "Precision",
+    movement: "Movement",
+    static: "Static",
+    linear: "Linear",
+    bounce: "Bounce",
+    dismiss: "Vanish",
+    never: "Never",
+    totalTime: "Total time",
+    perTarget: "Per target",
+  },
+  fr: {
+    modeTime: "Chrono",
+    modePrecision: "Précision",
+    movement: "Mouvement",
+    static: "Fixe",
+    linear: "Linéaire",
+    bounce: "Rebond",
+    dismiss: "Disparition",
+    never: "Jamais",
+    totalTime: "Temps total",
+    perTarget: "Par cible",
+  },
+};
 
 const initialHistory: PerformanceHistory = {
   reflex: [],
@@ -26,6 +55,8 @@ export default function AimTrainer() {
   const [clickEffects, setClickEffects] = useState<{x: number, y: number, id: number}[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
   const { playSound } = useSoundSystem();
+  const t = useT(translations);
+  const c = useT(common);
   const [displayElapsedTime, setDisplayElapsedTime] = useState(0);
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -169,25 +200,25 @@ export default function AimTrainer() {
           <div className="flex items-center gap-4">
             <ToggleGroup type="single" value={mode} onValueChange={(v: GameMode) => v && setMode(v)} className="bg-transparent">
               <ToggleGroupItem value="TIME_ATTACK" className="h-8 px-3 text-xs font-mono data-[state=on]:bg-secondary">
-                <Clock className="h-3 w-3 mr-2" /> TIME
+                <Clock className="h-3 w-3 mr-2" /> <span className="uppercase">{t.modeTime}</span>
               </ToggleGroupItem>
               <ToggleGroupItem value="PRECISION" className="h-8 px-3 text-xs font-mono data-[state=on]:bg-secondary">
-                <Crosshair className="h-3 w-3 mr-2" /> PRECISION
+                <Crosshair className="h-3 w-3 mr-2" /> <span className="uppercase">{t.modePrecision}</span>
               </ToggleGroupItem>
             </ToggleGroup>
 
             <div className="h-4 w-[1px] bg-border/50 hidden sm:block" />
 
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest px-1">Movement</span>
+              <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest px-1">{t.movement}</span>
               <Select onValueChange={(v) => setMovement(v as MovementType)} value={movement}>
                 <SelectTrigger className="h-8 w-[100px] text-xs font-mono bg-transparent border-none focus:ring-0">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="STATIC">Static</SelectItem>
-                  <SelectItem value="LINEAR">Linear</SelectItem>
-                  <SelectItem value="BOUNCE">Bounce</SelectItem>
+                  <SelectItem value="STATIC">{t.static}</SelectItem>
+                  <SelectItem value="LINEAR">{t.linear}</SelectItem>
+                  <SelectItem value="BOUNCE">{t.bounce}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -195,13 +226,13 @@ export default function AimTrainer() {
             <div className="h-4 w-[1px] bg-border/50 hidden sm:block" />
 
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest px-1">Dismiss</span>
+              <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest px-1">{t.dismiss}</span>
               <Select onValueChange={setAutoDismiss} value={autoDismiss}>
                 <SelectTrigger className="h-8 w-[100px] text-xs font-mono bg-transparent border-none focus:ring-0">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="0">Never</SelectItem>
+                  <SelectItem value="0">{t.never}</SelectItem>
                   <SelectItem value="2">2s</SelectItem>
                   <SelectItem value="1">1s</SelectItem>
                   <SelectItem value="0.5">0.5s</SelectItem>
@@ -214,7 +245,7 @@ export default function AimTrainer() {
         {/* HUD Stats */}
         <div className="flex justify-between sm:justify-start gap-4 sm:gap-12 mb-8 font-mono">
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Time</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.time}</span>
             <span className="text-xl sm:text-2xl font-bold tabular-nums text-primary">
               {config.mode === 'TIME_ATTACK' 
                 ? formatTime(Math.max(0, config.duration - displayElapsedTime))
@@ -223,13 +254,13 @@ export default function AimTrainer() {
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Score</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.score}</span>
             <span className="text-xl sm:text-2xl font-bold tabular-nums">
               {stats.score}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Accuracy</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.accuracy}</span>
             <span className="text-xl sm:text-2xl font-bold tabular-nums">
               {currentAccuracy}%
             </span>
@@ -242,7 +273,7 @@ export default function AimTrainer() {
               className="h-8 px-3 text-xs font-mono text-muted-foreground hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3 mr-2" />
-              RESTART
+              {c.restart.toUpperCase()}
             </Button>
           </div>
         </div>
@@ -251,30 +282,35 @@ export default function AimTrainer() {
           {gameState === 'IDLE' && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950/20 rounded-2xl">
               <Button onClick={handleStart} size="lg" className="rounded-full px-12 h-16 font-mono text-lg uppercase tracking-[0.2em] shadow-2xl">
-                START TEST
+                {c.startTest}
               </Button>
             </div>
           )}
 
           {gameState === 'FINISHED' && (
-            <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/95 backdrop-blur-md rounded-2xl animate-in fade-in duration-500">
-              <div className="text-center w-full max-w-3xl p-6 sm:p-12">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-12">
+            <div className="absolute inset-0 z-20 flex bg-background/95 backdrop-blur-md rounded-2xl animate-in fade-in duration-500 overflow-y-auto">
+              <div className="text-center w-full max-w-3xl p-6 sm:p-12 m-auto">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-10">
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">Score</div>
+                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{c.score}</div>
                     <div className="text-6xl font-bold text-primary font-mono">{stats.score}</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">Accuracy</div>
+                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{c.accuracy}</div>
                     <div className="text-4xl font-bold font-mono">{currentAccuracy}%</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">Total Time</div>
+                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{t.totalTime}</div>
                     <div className="text-4xl font-bold font-mono tabular-nums">{((stats.endTime - stats.startTime) / 1000).toFixed(2)}s</div>
                   </div>
                 </div>
-                <Button onClick={resetGame} size="lg" className="rounded-full px-8 font-mono uppercase tracking-widest">
-                  TRY AGAIN
+                <ResultShare
+                  slug="aim-trainer"
+                  score={stats.score > 0 ? (stats.endTime - stats.startTime) / stats.score : 0}
+                  className="mb-10"
+                />
+                <Button onClick={resetGame} size="lg" variant="secondary" className="rounded-full px-8 font-mono uppercase tracking-widest">
+                  {c.tryAgain}
                 </Button>
               </div>
             </div>

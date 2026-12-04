@@ -6,6 +6,39 @@ import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { useSoundSystem } from '@/hooks/useSoundSystem';
 import type { PerformanceHistory, TimePerceptionResult } from '@/types/history';
 import { Button } from '@/components/ui/button';
+import { ResultShare } from '@/components/ResultShare';
+import { common, useT } from '@/lib/i18n';
+
+const translations = {
+  en: {
+    target: "Target",
+    bestGap: "Best gap",
+    lastGap: "Last gap",
+    captured: "Your time",
+    difference: "Gap",
+    rating: "Verdict",
+    perfect: "Dead on",
+    excellent: "Excellent",
+    tooFast: "Too early",
+    tooSlow: "Too late",
+    stopAt: (s: number) => `Stop at exactly ${s} seconds`,
+    stopNow: "Stop when you think it's time",
+  },
+  fr: {
+    target: "Cible",
+    bestGap: "Meilleur écart",
+    lastGap: "Dernier écart",
+    captured: "Votre temps",
+    difference: "Écart",
+    rating: "Verdict",
+    perfect: "Pile dessus",
+    excellent: "Excellent",
+    tooFast: "Trop tôt",
+    tooSlow: "Trop tard",
+    stopAt: (s: number) => `Arrêtez à ${s} secondes pile`,
+    stopNow: "Arrêtez quand vous pensez y être",
+  },
+};
 
 type GameState = 'idle' | 'running' | 'result';
 
@@ -29,6 +62,8 @@ export default function TimePerceptionTest() {
   const [result, setResult] = useState<number>(0);
   const [history, setHistory] = useLocalStorage<PerformanceHistory>('performance-history', initialHistory);
   const { playSound } = useSoundSystem();
+  const t = useT(translations);
+  const c = useT(common);
 
   const resetGame = useCallback(() => {
     setGameState('idle');
@@ -69,10 +104,10 @@ export default function TimePerceptionTest() {
 
   const getResultMessage = () => {
     const diff = Math.abs(difference);
-    if (diff <= 0.1) return "PRECISION ABSOLUE";
-    if (diff <= 0.5) return "EXCELLENT";
-    if (result < targetDuration) return "TROP RAPIDE";
-    return "TROP LENT";
+    if (diff <= 0.1) return t.perfect;
+    if (diff <= 0.5) return t.excellent;
+    if (result < targetDuration) return t.tooFast;
+    return t.tooSlow;
   };
 
   const bestDiff = history.timePerception?.length > 0 
@@ -87,7 +122,7 @@ export default function TimePerceptionTest() {
           "flex flex-wrap items-center justify-center gap-4 mb-12 p-2 rounded-xl bg-secondary/20 border border-border/50 transition-opacity duration-300",
           gameState === 'running' ? "opacity-0 pointer-events-none" : "opacity-100"
         )}>
-          <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest px-2 border-r border-border/50">Target</span>
+          <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest px-2 border-r border-border/50">{t.target}</span>
           <div className="flex gap-1">
             {targetOptions.map(option => (
               <Button 
@@ -106,19 +141,19 @@ export default function TimePerceptionTest() {
         {/* HUD Stats */}
         <div className="flex flex-wrap sm:flex-nowrap justify-between sm:justify-start gap-4 sm:gap-12 mb-8 font-mono">
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Target</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.target}</span>
             <span className="text-2xl font-bold tabular-nums">
               {targetDuration}s
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Best Accuracy</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.bestGap}</span>
             <span className="text-2xl font-bold tabular-nums text-primary">
               {bestDiff !== null ? `${bestDiff.toFixed(3)}s` : '--'}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Last Diff</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.lastGap}</span>
             <span className="text-2xl font-bold tabular-nums">
               {history.timePerception?.[0] ? `${Math.abs(history.timePerception[0].difference).toFixed(3)}s` : '--'}
             </span>
@@ -131,7 +166,7 @@ export default function TimePerceptionTest() {
               className="h-8 px-3 text-xs font-mono text-muted-foreground hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3 mr-2" />
-              RESTART
+              {c.restart.toUpperCase()}
             </Button>
           </div>
         </div>
@@ -142,11 +177,11 @@ export default function TimePerceptionTest() {
             <div className="p-12 rounded-2xl bg-secondary/10 border border-border/50 text-center animate-in fade-in zoom-in duration-500">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-3xl mx-auto">
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">Captured Time</div>
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{t.captured}</div>
                   <div className="text-5xl sm:text-6xl font-bold text-primary font-mono tabular-nums">{result.toFixed(3)}s</div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">Difference</div>
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{t.difference}</div>
                   <div className={cn(
                     "text-4xl font-bold font-mono tabular-nums",
                     Math.abs(difference) <= 0.2 ? "text-emerald-500" : "text-destructive"
@@ -155,13 +190,14 @@ export default function TimePerceptionTest() {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">Rating</div>
-                  <div className="text-2xl font-bold font-mono">{getResultMessage()}</div>
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{t.rating}</div>
+                  <div className="text-2xl font-bold font-mono uppercase">{getResultMessage()}</div>
                 </div>
               </div>
-              <div className="mt-12 flex flex-col items-center gap-4">
-                <Button onClick={resetGame} size="lg" className="rounded-full px-8 font-mono uppercase tracking-widest">
-                  TRY AGAIN
+              <ResultShare slug="time-perception" score={Math.abs(difference) * 1000} className="mt-10" />
+              <div className="mt-10 flex flex-col items-center gap-4">
+                <Button onClick={resetGame} size="lg" variant="secondary" className="rounded-full px-8 font-mono uppercase tracking-widest">
+                  {c.tryAgain}
                 </Button>
               </div>
             </div>
@@ -182,7 +218,7 @@ export default function TimePerceptionTest() {
                 )}
               >
                 {gameState === 'idle' ? (
-                  <span className="text-sm font-mono tracking-[0.2em] uppercase font-bold">START</span>
+                  <span className="text-sm font-mono tracking-[0.2em] uppercase font-bold">{c.start}</span>
                 ) : (
                   <div className="w-4 h-4 bg-primary rounded-full group-active:scale-150 transition-transform" />
                 )}
@@ -194,7 +230,7 @@ export default function TimePerceptionTest() {
 
               <div className="mt-12 text-center pointer-events-none">
                 <p className="text-xs font-mono text-muted-foreground tracking-[0.3em] uppercase">
-                  {gameState === 'idle' ? `Stop at exactly ${targetDuration} seconds` : "Capture now!"}
+                  {gameState === 'idle' ? t.stopAt(targetDuration) : t.stopNow}
                 </p>
               </div>
 
