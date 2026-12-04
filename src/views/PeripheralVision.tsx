@@ -122,7 +122,7 @@ export default function PeripheralVision() {
 
       setHistory(prev => ({
         ...prev,
-        peripheralVision: [newResult, ...(prev.peripheralVision || [])].slice(0, 10)
+        peripheralVision: [newResult, ...(prev.peripheralVision || [])].slice(0, 100)
       }));
     }
   }, [gameState, calculateStats, setHistory]);

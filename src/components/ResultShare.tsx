@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Check, Download, Link2, Share2, Swords } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Download, Flame, Link2, Share2, Swords } from "lucide-react";
+import { useDailyStreak, useRecordResult } from "@/hooks/useDailyStreak";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLocale, useT } from "@/lib/i18n";
@@ -32,6 +33,7 @@ const translations = {
     challengeLost: (value: string) => `Challenge lost: ${value} still stands`,
     challengeTied: (value: string) => `Dead heat at ${value}`,
     target: (value: string) => `Challenge: beat ${value}`,
+    daily: (n: number, streak: number) => `Daily challenge #${n} done · ${streak}-day streak`,
   },
   fr: {
     grade: "Note",
@@ -48,6 +50,7 @@ const translations = {
     challengeLost: (value: string) => `Défi perdu : ${value} tient toujours`,
     challengeTied: (value: string) => `Égalité parfaite à ${value}`,
     target: (value: string) => `Défi : faites mieux que ${value}`,
+    daily: (n: number, streak: number) => `Défi du jour n° ${n} réussi · série de ${streak} ${streak > 1 ? "jours" : "jour"}`,
   },
 };
 
@@ -108,6 +111,19 @@ export function ResultShare({ slug, score, className }: ResultShareProps) {
 
   useEffect(() => {
     setCanShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
+  }, []);
+
+  const record = useRecordResult();
+  const { dayNumber, dailySlug, todayResult, streak } = useDailyStreak();
+  const recorded = useRef(false);
+
+  // This component mounts once per finished run: count the run for the activity
+  // heatmap and, when it is today's test, for the daily challenge and the streak.
+  useEffect(() => {
+    if (recorded.current || !Number.isFinite(score)) return;
+    recorded.current = true;
+    record(slug, Math.round(score));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const test = getTest(slug);
@@ -194,6 +210,13 @@ export function ResultShare({ slug, score, className }: ResultShareProps) {
         >
           <Swords className="h-4 w-4 shrink-0" />
           {challengeLine.text}
+        </div>
+      )}
+
+      {dayNumber !== null && dailySlug === slug && todayResult && (
+        <div className="flex items-center gap-2 rounded-full border border-orange-500/40 bg-orange-500/10 px-4 py-1.5 text-sm font-medium text-orange-500">
+          <Flame className="h-4 w-4 shrink-0 fill-orange-500" />
+          {t.daily(dayNumber, streak)}
         </div>
       )}
 

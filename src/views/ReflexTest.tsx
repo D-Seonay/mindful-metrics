@@ -134,7 +134,7 @@ export default function ReflexTest() {
       date: new Date().toISOString(),
     };
     setHistory(prev => {
-      const newReflexHistory = [newResult, ...(prev.reflex || [])].slice(0, 10);
+      const newReflexHistory = [newResult, ...(prev.reflex || [])].slice(0, 100);
       return {
         ...prev,
         reflex: newReflexHistory,

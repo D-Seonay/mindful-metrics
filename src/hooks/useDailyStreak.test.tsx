@@ -1,90 +1,89 @@
-import { renderHook, act } from '@testing-library/react';
-import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
-import { useDailyStreak } from './useDailyStreak';
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useDailyStreak, useRecordResult } from './useDailyStreak';
+import { getDailyTest } from '@/lib/daily';
+import type { TestSlug } from '@/lib/tests';
+
+const useDaily = () => ({ state: useDailyStreak(), record: useRecordResult() });
+
+function setDay(day: number) {
+  vi.setSystemTime(new Date(2026, 11, day, 12));
+}
 
 describe('useDailyStreak', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ['Date'] });
+    setDay(1);
   });
 
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it('should initialize with count 1 on first visit', () => {
-    const { result } = renderHook(() => useDailyStreak());
-
-    expect(result.current.streak).toBe(1);
-    
-    const stored = JSON.parse(window.localStorage.getItem('daily-streak') || '{}');
-    expect(stored.count).toBe(1);
-    expect(stored.lastPlayedDate).toBeDefined();
+  it('does not start a streak just by opening the app', () => {
+    const { result } = renderHook(useDaily);
+    expect(result.current.state.streak).toBe(0);
+    expect(result.current.state.todayResult).toBeNull();
+    expect(result.current.state.dailySlug).toBe(getDailyTest(new Date()));
   });
 
-  it('should not increment if played today', () => {
-    // Set a date
-    const today = new Date('2024-01-01T12:00:00Z');
-    vi.setSystemTime(today);
+  it('counts any finished test as activity but only the daily test for the streak', () => {
+    const { result } = renderHook(useDaily);
+    const daily = result.current.state.dailySlug as TestSlug;
+    const other: TestSlug = daily === 'typing' ? 'reflexes' : 'typing';
 
-    // Initialize first play
-    const { result, unmount } = renderHook(() => useDailyStreak());
-    expect(result.current.streak).toBe(1);
-    unmount();
+    act(() => result.current.record(other, other === 'typing' ? 60 : 250));
+    expect(result.current.state.streak).toBe(0);
+    expect(result.current.state.history['2026-12-01']).toBe(1);
 
-    // Play again same day (later)
-    const later = new Date('2024-01-01T15:00:00Z');
-    vi.setSystemTime(later);
-    
-    const { result: result2 } = renderHook(() => useDailyStreak());
-    expect(result2.current.streak).toBe(1);
+    act(() => result.current.record(daily, 250));
+    expect(result.current.state.streak).toBe(1);
+    expect(result.current.state.history['2026-12-01']).toBe(2);
+    expect(result.current.state.todayResult).toEqual({ slug: daily, score: 250 });
   });
 
-  it('should increment if played yesterday', () => {
-    // Set initial date
-    const day1 = new Date('2024-01-01T12:00:00Z');
-    vi.setSystemTime(day1);
-
-    const { unmount } = renderHook(() => useDailyStreak());
-    unmount();
-
-    // Advance to next day
-    const day2 = new Date('2024-01-02T12:00:00Z');
-    vi.setSystemTime(day2);
-
-    const { result } = renderHook(() => useDailyStreak());
-    expect(result.current.streak).toBe(2);
+  it('keeps the best score of the day', () => {
+    // Day 1 is the reaction time test, where lower is better.
+    const { result } = renderHook(useDaily);
+    act(() => result.current.record('reflexes', 250));
+    act(() => result.current.record('reflexes', 300));
+    expect(result.current.state.todayResult?.score).toBe(250);
+    act(() => result.current.record('reflexes', 210));
+    expect(result.current.state.todayResult?.score).toBe(210);
+    expect(result.current.state.streak).toBe(1);
   });
 
-  it('should reset if played before yesterday', () => {
-    // Set initial date
-    const day1 = new Date('2024-01-01T12:00:00Z');
-    vi.setSystemTime(day1);
-
-    const { unmount } = renderHook(() => useDailyStreak());
-    unmount();
-
-    // Advance to day 3 (skip day 2)
-    const day3 = new Date('2024-01-03T12:00:00Z');
-    vi.setSystemTime(day3);
-
-    const { result } = renderHook(() => useDailyStreak());
-    expect(result.current.streak).toBe(1);
+  it('ignores implausible scores for the daily challenge', () => {
+    const { result } = renderHook(useDaily);
+    act(() => result.current.record('reflexes', 5));
+    expect(result.current.state.todayResult).toBeNull();
+    expect(result.current.state.streak).toBe(0);
   });
-  
-  it('should handle edge case: 11:59 PM to 00:01 AM', () => {
-     // 11:59 PM
-     const day1 = new Date('2024-01-01T23:59:00');
-     vi.setSystemTime(day1);
-     
-     const { unmount } = renderHook(() => useDailyStreak());
-     unmount();
-     
-     // 00:01 AM next day
-     const day2 = new Date('2024-01-02T00:01:00');
-     vi.setSystemTime(day2);
-     
-     const { result } = renderHook(() => useDailyStreak());
-     expect(result.current.streak).toBe(2);
+
+  it('grows over consecutive days and is lost after a skipped day', () => {
+    const first = renderHook(useDaily);
+    act(() => first.result.current.record(getDailyTest(new Date()), 250));
+    first.unmount();
+
+    setDay(2);
+    const second = renderHook(useDaily);
+    expect(second.result.current.state.streak).toBe(1);
+    expect(second.result.current.state.todayResult).toBeNull();
+    act(() => second.result.current.record(getDailyTest(new Date()), 60));
+    expect(second.result.current.state.streak).toBe(2);
+    second.unmount();
+
+    setDay(4);
+    const third = renderHook(useDaily);
+    expect(third.result.current.state.streak).toBe(0);
+  });
+
+  it('keeps separate hook instances in sync', () => {
+    const header = renderHook(() => useDailyStreak());
+    const game = renderHook(() => useRecordResult());
+    act(() => game.result.current('reflexes', 230));
+    expect(header.result.current.streak).toBe(1);
+    expect(header.result.current.todayResult?.score).toBe(230);
   });
 });

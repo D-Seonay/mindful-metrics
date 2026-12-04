@@ -127,7 +127,7 @@ export default function AimTrainer() {
 
       setHistory(prev => ({
         ...prev,
-        aimTrainer: [newResult, ...(prev.aimTrainer || [])].slice(0, 20),
+        aimTrainer: [newResult, ...(prev.aimTrainer || [])].slice(0, 100),
       }));
     }
   }, [gameState, stats, config.mode, setHistory]);

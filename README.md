@@ -6,6 +6,8 @@ Eight quick browser tests for your reflexes, typing speed, aim, memory and color
 
 - **Eight tests**: reaction time, typing speed, aim trainer, color memory, time perception, peripheral vision, circle memory and color sensitivity.
 - **Shareable results**: every result gets a grade (S to D), and a link such as `/r/reflexes/212` with its own preview image. Opening the link shows the score to beat and starts the same test in challenge mode.
+- **Brain score**: the best result of each test is converted to 0–100 points and averaged into one score, shown with a radar chart on the profile page. Once five tests are done, the profile can be shared as a link (`/p/<code>`) with its own preview image.
+- **Daily challenge**: one test per day, the same for everyone, rotating through seven of the tests. Finishing it advances the streak; opening the app does not. The targets, texts and delays inside the test are still random for each player.
 - **English and French**: the interface follows the browser language and can be switched from the header.
 - **Local profile**: history, streak and activity heatmap are stored in the browser (localStorage). There are no accounts and no backend. History can be exported as JSON.
 - **Installable**: ships a web app manifest and a service worker.
@@ -37,6 +39,8 @@ Set `NEXT_PUBLIC_SITE_URL` when the site is served from a domain other than `htt
 - `src/app` — routes (one folder per test, `/profile`, and `/r/[test]/[score]` for challenge links).
 - `src/views` — the test screens.
 - `src/lib/tests.ts` — the registry of tests: names, grade thresholds and score formatting.
+- `src/lib/profile.ts` — points per test, brain score and the share code of a profile.
+- `src/lib/daily.ts` — test of the day and streak rules.
 - `src/lib/i18n.tsx` — locale provider and the `useT` hook. Each screen keeps its own `{ en, fr }` dictionary.
 - `src/components/ResultShare.tsx` — grade, share buttons and challenge banner.
 
