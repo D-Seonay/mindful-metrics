@@ -8,6 +8,7 @@ Eight quick browser tests for your reflexes, typing speed, aim, memory and color
 - **Shareable results**: every result gets a grade (S to D), and a link such as `/r/reflexes/212` with its own preview image. Opening the link shows the score to beat and starts the same test in challenge mode.
 - **Brain score**: the best result of each test is converted to 0–100 points and averaged into one score, shown with a radar chart on the profile page. Once five tests are done, the profile can be shared as a link (`/p/<code>`) with its own preview image.
 - **Daily challenge**: one test per day, the same for everyone, rotating through seven of the tests. Finishing it advances the streak; opening the app does not. The targets, texts and delays inside the test are still random for each player.
+- **A page per test that explains itself**: each test page has its own title, description and structured data, plus how it works, the grade scale and what influences the score.
 - **English and French**: the interface follows the browser language and can be switched from the header.
 - **Local profile**: history, streak and activity heatmap are stored in the browser (localStorage). There are no accounts and no backend. History can be exported as JSON.
 - **Installable**: ships a web app manifest and a service worker.
@@ -41,8 +42,16 @@ Set `NEXT_PUBLIC_SITE_URL` when the site is served from a domain other than `htt
 - `src/lib/tests.ts` — the registry of tests: names, grade thresholds and score formatting.
 - `src/lib/profile.ts` — points per test, brain score and the share code of a profile.
 - `src/lib/daily.ts` — test of the day and streak rules.
+- `src/lib/testContent.ts` — search titles and the explanatory text of each test, in both languages.
+- `src/lib/testStyle.ts` — signal colour and icon of each test.
 - `src/lib/i18n.tsx` — locale provider and the `useT` hook. Each screen keeps its own `{ en, fr }` dictionary.
 - `src/components/ResultShare.tsx` — grade, share buttons and challenge banner.
+
+## Design
+
+The look borrows from sports timing: navy ink, chalk text and stopwatch yellow, with a condensed signage face (Big Shoulders) for scores and headings and Hanken Grotesk for text. Colours are tokens in `src/app/globals.css`; each test also has its own signal colour. The landing page opens on a playable start-light reaction test.
+
+Pages are server-rendered in English and switch to French in the browser, so search engines index the English text only.
 
 ## Tech stack
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -166,21 +168,21 @@ export default function ReflexTest() {
     
       <div className="container max-w-5xl mx-auto px-4 py-12">
         {/* HUD Stats */}
-        <div className="flex justify-between sm:justify-start gap-4 sm:gap-12 mb-8 font-mono">
+        <div className="flex justify-between sm:justify-start gap-4 sm:gap-12 mb-8 ">
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.attempt}</span>
+            <span className="text-xs text-muted-foreground mb-1">{t.attempt}</span>
             <span className="text-xl sm:text-2xl font-bold tabular-nums">
               {testCount}/{TEST_COUNT}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.reaction}</span>
+            <span className="text-xs text-muted-foreground mb-1">{t.reaction}</span>
             <span className="text-xl sm:text-2xl font-bold tabular-nums text-primary">
               {reactionTime > 0 ? `${reactionTime}ms` : '--'}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.sessionAvg}</span>
+            <span className="text-xs text-muted-foreground mb-1">{t.sessionAvg}</span>
             <span className="text-xl sm:text-2xl font-bold tabular-nums">
               {currentAverage > 0 ? `${currentAverage}ms` : '--'}
             </span>
@@ -190,10 +192,10 @@ export default function ReflexTest() {
               variant="ghost"
               size="sm"
               onClick={resetGame}
-              className="h-8 px-3 text-xs font-mono text-muted-foreground hover:text-foreground"
+              className="h-8 px-3 text-xs text-muted-foreground hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3 mr-2" />
-              {c.restart.toUpperCase()}
+              {c.restart}
             </Button>
           </div>
         </div>
@@ -204,20 +206,20 @@ export default function ReflexTest() {
             <div className="p-6 sm:p-12 rounded-2xl bg-secondary/10 border border-border/50 text-center animate-in fade-in zoom-in duration-500">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-2xl mx-auto">
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{t.finalAverage}</div>
-                  <div className="text-5xl sm:text-6xl font-bold text-primary font-mono tabular-nums">{averageResult}ms</div>
+                  <div className="text-xs text-muted-foreground ">{t.finalAverage}</div>
+                  <div className="text-5xl sm:text-6xl font-bold text-primary tabular-nums font-display">{averageResult}ms</div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{t.bestReaction}</div>
-                  <div className="text-4xl font-bold font-mono tabular-nums">{Math.min(...testResults)}ms</div>
+                  <div className="text-xs text-muted-foreground ">{t.bestReaction}</div>
+                  <div className="text-4xl font-bold tabular-nums font-display">{Math.min(...testResults)}ms</div>
                 </div>
               </div>
               <ResultShare slug="reflexes" score={averageResult} className="mt-10" />
               <div className="mt-10 flex flex-col items-center gap-4">
-                <Button onClick={resetGame} size="lg" variant="secondary" className="rounded-full px-8 font-mono uppercase tracking-widest">
+                <Button onClick={resetGame} size="lg" variant="secondary" className="rounded-full px-8 ">
                   {c.tryAgain}
                 </Button>
-                <p className="text-xs text-muted-foreground font-mono uppercase tracking-widest">
+                <p className="text-xs text-muted-foreground ">
                   {c.pressSpaceOrEnter}
                 </p>
               </div>
@@ -239,16 +241,16 @@ export default function ReflexTest() {
                 {gameState === 'idle' && (
                   <>
                     <Zap className="h-12 w-12 text-muted-foreground/50 mb-6 animate-pulse" />
-                    <p className="text-sm font-mono tracking-[0.2em] uppercase text-muted-foreground">{t.clickToStart}</p>
+                    <p className="text-sm text-muted-foreground">{t.clickToStart}</p>
                   </>
                 )}
 
                 {gameState === 'waiting' && (
                   <>
-                    <div className="w-24 h-24 rounded-full border-4 border-zinc-800 flex items-center justify-center">
+                    <div className="w-24 h-24 rounded-full border-4 border-border flex items-center justify-center">
                       <div className="w-4 h-4 bg-amber-500 rounded-full animate-ping" />
                     </div>
-                    <p className="mt-8 text-sm font-mono tracking-[0.2em] uppercase text-amber-500">{t.wait}</p>
+                    <p className="mt-8 text-sm text-amber-500">{t.wait}</p>
                   </>
                 )}
 
@@ -257,14 +259,14 @@ export default function ReflexTest() {
                     <div className="w-32 h-32 rounded-full bg-emerald-500 shadow-[0_0_50px_rgba(16,185,129,0.4)] animate-in zoom-in duration-75 flex items-center justify-center">
                       <Zap className="h-12 w-12 text-emerald-950 fill-emerald-950" />
                     </div>
-                    <p className="mt-8 text-2xl font-bold font-mono tracking-[0.3em] uppercase text-emerald-500 animate-pulse">{t.clickNow}</p>
+                    <p className="mt-8 text-2xl font-bold text-emerald-500 animate-pulse">{t.clickNow}</p>
                   </>
                 )}
 
                 {gameState === 'result' && (
                   <>
-                    <div className="text-7xl font-bold font-mono text-primary tabular-nums mb-4">{reactionTime}ms</div>
-                    <p className="text-sm font-mono tracking-[0.2em] uppercase text-muted-foreground">{t.clickToContinue}</p>
+                    <div className="text-7xl font-bold text-primary tabular-nums mb-4 font-display">{reactionTime}ms</div>
+                    <p className="text-sm text-muted-foreground">{t.clickToContinue}</p>
                   </>
                 )}
               </div>

@@ -50,17 +50,17 @@ export function ChallengeLanding({ slug, score }: { slug: TestSlug; score: numbe
         {t.eyebrow}
       </div>
 
-      <h1 className="text-sm font-mono uppercase tracking-[0.3em] text-muted-foreground">{test.name[locale]}</h1>
-      <p className="mt-1 text-xs font-mono uppercase tracking-widest text-muted-foreground/70">{test.metric[locale]}</p>
+      <h1 className="text-sm text-muted-foreground">{test.name[locale]}</h1>
+      <p className="mt-1 text-xs text-muted-foreground/70">{test.metric[locale]}</p>
 
-      <div className="mt-6 text-6xl font-black tabular-nums tracking-tight sm:text-8xl">{test.format(score)}</div>
+      <div className="mt-6 text-6xl font-black tabular-nums tracking-tight sm:text-8xl font-display">{test.format(score)}</div>
 
       <div className="mt-8 flex items-center gap-4">
-        <div className={cn("flex h-16 w-16 items-center justify-center rounded-2xl border-2 text-4xl font-black", gradeColor[grade])}>
+        <div className={cn("flex h-16 w-16 items-center justify-center rounded-2xl border-2 text-4xl font-black font-display", gradeColor[grade])}>
           {grade}
         </div>
         <div className="text-left">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{t.grade}</div>
+          <div className="text-xs text-muted-foreground">{t.grade}</div>
           {percentile !== null && <div className="text-sm text-muted-foreground">{t.percentile(percentile)}</div>}
         </div>
       </div>

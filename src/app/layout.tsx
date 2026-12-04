@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Big_Shoulders, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/Providers";
@@ -7,7 +7,9 @@ import { Layout } from "@/components/Layout";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const body = Hanken_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-body" });
+// Condensed signage face, used for scores and headings only.
+const display = Big_Shoulders({ subsets: ["latin"], display: "swap", variable: "--font-display", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#0f1b2d",
 };
 
 export default function RootLayout({
@@ -46,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
       <body className="antialiased">
         <Providers>
           <Layout>

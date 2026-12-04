@@ -10,14 +10,14 @@ export default async function Image() {
     (
       <div
         style={{
-          background: "#09090b",
+          background: "#0f1b2d",
           width: "100%",
           height: "100%",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          border: "1px solid #27272a",
+          border: "1px solid #2a3d5a",
         }}
       >
         <div style={{ 
@@ -29,15 +29,15 @@ export default async function Image() {
           <div style={{
             width: "40px",
             height: "40px",
-            background: "#3b82f6",
+            background: "#ffd23f",
             borderRadius: "50%"
           }} />
-          <div style={{ color: "#f4f4f5", fontSize: 84, fontWeight: 900, letterSpacing: "-0.05em" }}>
+          <div style={{ color: "#f2efe6", fontSize: 84, fontWeight: 900, letterSpacing: "-0.05em" }}>
             MINDFUL METRICS
           </div>
         </div>
-        <div style={{ color: "#a1a1aa", fontSize: 32, letterSpacing: "0.2em" }}>
-          SHARPEN YOUR MENTAL AGILITY
+        <div style={{ color: "#9fb0c8", fontSize: 32, letterSpacing: "0.2em" }}>
+          HOW FAST ARE YOU, REALLY?
         </div>
       </div>
     ),

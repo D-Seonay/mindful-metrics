@@ -181,7 +181,7 @@ export function ResultShare({ slug, score, className }: ResultShareProps) {
       <div className="flex items-center gap-4">
         <div
           className={cn(
-            "flex h-16 w-16 items-center justify-center rounded-2xl border text-4xl font-black",
+            "flex h-16 w-16 items-center justify-center rounded-2xl border text-4xl font-black font-display",
             gradeColor[grade],
           )}
           aria-label={`${t.grade} ${grade}`}
@@ -189,7 +189,7 @@ export function ResultShare({ slug, score, className }: ResultShareProps) {
           {grade}
         </div>
         <div className="text-left">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{t.grade}</div>
+          <div className="text-xs text-muted-foreground">{t.grade}</div>
           <div className="text-lg font-bold">{t.gradeLabel[grade]}</div>
           {percentile !== null && (
             <div className="text-sm text-muted-foreground" title={t.percentileNote}>

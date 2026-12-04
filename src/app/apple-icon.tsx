@@ -14,22 +14,22 @@ export default function Icon() {
       <div
         style={{
           fontSize: 24,
-          background: '#09090b',
+          background: '#0f1b2d',
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           borderRadius: '22%',
-          border: '4px solid #27272a',
+          border: '4px solid #2a3d5a',
         }}
       >
         <div style={{
           width: '80px',
           height: '80px',
-          background: '#3b82f6',
+          background: '#ffd23f',
           borderRadius: '50%',
-          boxShadow: '0 0 40px #3b82f6',
+          boxShadow: '0 0 40px #ffd23f',
         }} />
       </div>
     ),

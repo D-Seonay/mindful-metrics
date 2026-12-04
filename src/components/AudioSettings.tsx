@@ -87,7 +87,7 @@ export function AudioSettings() {
               onValueChange={setVolume}
               className="flex-1"
             />
-            <span className="w-12 text-sm text-right font-mono">
+            <span className="w-12 text-sm text-right ">
               {isMuted ? 0 : Math.round(volume * 100)}%
             </span>
           </div>

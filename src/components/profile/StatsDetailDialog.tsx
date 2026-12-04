@@ -80,7 +80,7 @@ export function StatsDetailDialog<T extends { id: string; date: string }>({
           <div className="grid grid-cols-2 gap-4 py-4">
             {stats.map((stat, index) => (
               <div key={index} className="flex flex-col p-3 bg-muted rounded-lg">
-                <span className="text-xs font-medium text-muted-foreground uppercase">
+                <span className="text-xs font-medium text-muted-foreground ">
                   {stat.label}
                 </span>
                 <span className="text-2xl font-bold">{stat.value}</span>

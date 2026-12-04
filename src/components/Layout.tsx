@@ -63,9 +63,9 @@ const categories: { key: CategoryKey; slugs: TestSlug[] }[] = [
 function Logo({ label }: { label: string }) {
   return (
     <Link href="/" aria-label={label} className="flex items-center gap-2 shrink-0">
-      <span className="h-3 w-3 rounded-full bg-blue-500 shadow-[0_0_10px_#3b82f6]" />
-      <span className="hidden xl:inline text-sm font-bold tracking-tight">
-        Mindful<span className="text-blue-500">Metrics</span>
+      <span className="h-3 w-3 rounded-full bg-signal" />
+      <span className="hidden font-display text-xl font-extrabold leading-none tracking-tight sm:inline md:hidden xl:inline">
+        Mindful Metrics
       </span>
     </Link>
   );
@@ -75,12 +75,11 @@ export function Layout({ children }: LayoutProps) {
   const pathname = usePathname();
   const t = useT(translations);
   const { locale } = useLocale();
-  const isLandingPage = pathname === "/";
   const currentTest = getTest(pathname.slice(1));
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      {!isLandingPage && (
+      {(
         <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
           <nav className="container mx-auto px-4 h-16 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 lg:gap-4 min-w-0">
@@ -165,6 +164,7 @@ export function Layout({ children }: LayoutProps) {
                           aria-label={name}
                         >
                           <Icon className="h-3.5 w-3.5" />
+                          {pathname === href && <span className="hidden lg:inline">{name}</span>}
                         </Link>
                       );
                     })}
@@ -187,7 +187,7 @@ export function Layout({ children }: LayoutProps) {
           </nav>
         </header>
       )}
-      <main className={cn("flex-1", !isLandingPage && "pt-16")}>
+      <main className={"flex-1 pt-16"}>
         {currentTest && <DailyBanner slug={currentTest.slug} />}
         {currentTest && <ChallengeBanner slug={currentTest.slug} />}
         {children}

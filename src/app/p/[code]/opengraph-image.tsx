@@ -17,7 +17,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
   if (!points || score === null) {
     return new ImageResponse(
       (
-        <div style={{ display: "flex", width: "100%", height: "100%", background: "#09090b", color: "#f4f4f5", fontSize: 72, fontWeight: 900, alignItems: "center", justifyContent: "center" }}>
+        <div style={{ display: "flex", width: "100%", height: "100%", background: "#0f1b2d", color: "#f2efe6", fontSize: 72, fontWeight: 900, alignItems: "center", justifyContent: "center" }}>
           MINDFUL METRICS
         </div>
       ),
@@ -34,37 +34,37 @@ export default async function Image({ params }: { params: Promise<{ code: string
 
   return new ImageResponse(
     (
-      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", height: "100%", padding: 64, background: "#09090b", color: "#f4f4f5" }}>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", height: "100%", padding: 64, background: "#0f1b2d", color: "#f2efe6" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ display: "flex", width: 28, height: 28, borderRadius: 14, background: "#3b82f6" }} />
+          <div style={{ display: "flex", width: 28, height: 28, borderRadius: 14, background: "#ffd23f" }} />
           <div style={{ display: "flex", fontSize: 30, fontWeight: 800, letterSpacing: "-0.02em" }}>MINDFUL METRICS</div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 28, color: "#a1a1aa", letterSpacing: "0.15em" }}>BRAIN SCORE</div>
+            <div style={{ display: "flex", fontSize: 28, color: "#9fb0c8", letterSpacing: "0.15em" }}>BRAIN SCORE</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
               <div style={{ display: "flex", fontSize: 210, fontWeight: 900, letterSpacing: "-0.05em", lineHeight: 1.05 }}>{score}</div>
-              <div style={{ display: "flex", fontSize: 56, color: "#71717a" }}>/ 100</div>
+              <div style={{ display: "flex", fontSize: 56, color: "#7f93b2" }}>/ 100</div>
             </div>
             {best ? (
-              <div style={{ display: "flex", fontSize: 32, color: "#d4d4d8" }}>{`Strongest: ${AXIS_LABELS[best.slug].en} (${best.value})`}</div>
+              <div style={{ display: "flex", fontSize: 32, color: "#d8dde6" }}>{`Strongest: ${AXIS_LABELS[best.slug].en} (${best.value})`}</div>
             ) : null}
           </div>
           <svg width={CHART} height={CHART} viewBox={`0 0 ${CHART} ${CHART}`}>
             {rings.map((ring) => (
-              <polygon key={ring} points={ring} fill="none" stroke="#27272a" strokeWidth="2" />
+              <polygon key={ring} points={ring} fill="none" stroke="#2a3d5a" strokeWidth="2" />
             ))}
             {spokes.map(([x, y]) => (
-              <line key={`${x}-${y}`} x1={center} y1={center} x2={x} y2={y} stroke="#27272a" strokeWidth="2" />
+              <line key={`${x}-${y}`} x1={center} y1={center} x2={x} y2={y} stroke="#2a3d5a" strokeWidth="2" />
             ))}
-            <polygon points={radarPolygon(points, CHART, RADIUS)} fill="rgba(59,130,246,0.35)" stroke="#3b82f6" strokeWidth="5" strokeLinejoin="round" />
+            <polygon points={radarPolygon(points, CHART, RADIUS)} fill="rgba(255,210,63,0.3)" stroke="#ffd23f" strokeWidth="5" strokeLinejoin="round" />
           </svg>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 44, fontWeight: 800, color: "#3b82f6" }}>{"What's yours?"}</div>
-          <div style={{ display: "flex", fontSize: 26, color: "#71717a" }}>{SITE_HOST}</div>
+          <div style={{ display: "flex", fontSize: 44, fontWeight: 800, color: "#ffd23f" }}>{"What's yours?"}</div>
+          <div style={{ display: "flex", fontSize: 26, color: "#7f93b2" }}>{SITE_HOST}</div>
         </div>
       </div>
     ),

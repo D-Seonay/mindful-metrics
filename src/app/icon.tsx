@@ -14,7 +14,7 @@ export default function Icon() {
       <div
         style={{
           fontSize: 24,
-          background: '#09090b', // zinc-950
+          background: '#0f1b2d',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -22,15 +22,15 @@ export default function Icon() {
           justifyContent: 'center',
           color: 'white',
           borderRadius: '20%',
-          border: '1px solid #27272a', // zinc-800
+          border: '1px solid #2a3d5a',
         }}
       >
         <div style={{
           width: '14px',
           height: '14px',
-          background: '#3b82f6', // blue-500
+          background: '#ffd23f',
           borderRadius: '50%',
-          boxShadow: '0 0 10px #3b82f6',
+          boxShadow: '0 0 10px #ffd23f',
         }} />
       </div>
     ),

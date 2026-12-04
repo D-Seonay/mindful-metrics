@@ -238,7 +238,7 @@ export function StatsOverview() {
                 { label: t.averageTime, value: rStats.avg },
               ]}
               columns={[
-                { header: c.time, accessor: (item) => <span className="font-mono">{item.time} ms</span> },
+                { header: c.time, accessor: (item) => <span className="">{item.time} ms</span> },
               ]}
             />
           </CardContent>

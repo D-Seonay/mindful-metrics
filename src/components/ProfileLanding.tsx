@@ -36,9 +36,9 @@ export function ProfileLanding({ points }: { points: ProfilePoints }) {
         {t.eyebrow}
       </div>
 
-      <h1 className="text-sm font-mono uppercase tracking-[0.3em] text-muted-foreground">{t.title}</h1>
+      <h1 className="text-sm text-muted-foreground">{t.title}</h1>
       <div className="mt-2 flex items-baseline gap-2">
-        <span className="text-7xl font-black tabular-nums tracking-tight sm:text-8xl">{score}</span>
+        <span className="text-7xl font-black tabular-nums tracking-tight sm:text-8xl font-display">{score}</span>
         <span className="text-xl text-muted-foreground">/ 100</span>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">{t.basis(countPlayed(points), PROFILE_AXES.length)}</p>

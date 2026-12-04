@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useCallback, useEffect } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -122,7 +124,7 @@ export default function TimePerceptionTest() {
           "flex flex-wrap items-center justify-center gap-4 mb-12 p-2 rounded-xl bg-secondary/20 border border-border/50 transition-opacity duration-300",
           gameState === 'running' ? "opacity-0 pointer-events-none" : "opacity-100"
         )}>
-          <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest px-2 border-r border-border/50">{t.target}</span>
+          <span className="text-xs text-muted-foreground px-2 border-r border-border/50">{t.target}</span>
           <div className="flex gap-1">
             {targetOptions.map(option => (
               <Button 
@@ -130,7 +132,7 @@ export default function TimePerceptionTest() {
                 variant={targetDuration === option ? 'secondary' : 'ghost'} 
                 size="sm"
                 onClick={() => setTargetDuration(option)}
-                className="h-8 px-3 text-xs font-mono"
+                className="h-8 px-3 text-xs "
               >
                 {option}s
               </Button>
@@ -139,21 +141,21 @@ export default function TimePerceptionTest() {
         </div>
 
         {/* HUD Stats */}
-        <div className="flex flex-wrap sm:flex-nowrap justify-between sm:justify-start gap-4 sm:gap-12 mb-8 font-mono">
+        <div className="flex flex-wrap sm:flex-nowrap justify-between sm:justify-start gap-4 sm:gap-12 mb-8 ">
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.target}</span>
+            <span className="text-xs text-muted-foreground mb-1">{t.target}</span>
             <span className="text-2xl font-bold tabular-nums">
               {targetDuration}s
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.bestGap}</span>
+            <span className="text-xs text-muted-foreground mb-1">{t.bestGap}</span>
             <span className="text-2xl font-bold tabular-nums text-primary">
               {bestDiff !== null ? `${bestDiff.toFixed(3)}s` : '--'}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.lastGap}</span>
+            <span className="text-xs text-muted-foreground mb-1">{t.lastGap}</span>
             <span className="text-2xl font-bold tabular-nums">
               {history.timePerception?.[0] ? `${Math.abs(history.timePerception[0].difference).toFixed(3)}s` : '--'}
             </span>
@@ -163,10 +165,10 @@ export default function TimePerceptionTest() {
               variant="ghost"
               size="sm"
               onClick={resetGame}
-              className="h-8 px-3 text-xs font-mono text-muted-foreground hover:text-foreground"
+              className="h-8 px-3 text-xs text-muted-foreground hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3 mr-2" />
-              {c.restart.toUpperCase()}
+              {c.restart}
             </Button>
           </div>
         </div>
@@ -177,26 +179,26 @@ export default function TimePerceptionTest() {
             <div className="p-12 rounded-2xl bg-secondary/10 border border-border/50 text-center animate-in fade-in zoom-in duration-500">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-3xl mx-auto">
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{t.captured}</div>
-                  <div className="text-5xl sm:text-6xl font-bold text-primary font-mono tabular-nums">{result.toFixed(3)}s</div>
+                  <div className="text-xs text-muted-foreground ">{t.captured}</div>
+                  <div className="text-5xl sm:text-6xl font-bold text-primary tabular-nums font-display">{result.toFixed(3)}s</div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{t.difference}</div>
+                  <div className="text-xs text-muted-foreground ">{t.difference}</div>
                   <div className={cn(
-                    "text-4xl font-bold font-mono tabular-nums",
+                    "text-4xl font-bold tabular-nums font-display",
                     Math.abs(difference) <= 0.2 ? "text-emerald-500" : "text-destructive"
                   )}>
                     {difference > 0 ? '+' : ''}{difference.toFixed(3)}s
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">{t.rating}</div>
-                  <div className="text-2xl font-bold font-mono uppercase">{getResultMessage()}</div>
+                  <div className="text-xs text-muted-foreground ">{t.rating}</div>
+                  <div className="text-2xl font-bold ">{getResultMessage()}</div>
                 </div>
               </div>
               <ResultShare slug="time-perception" score={Math.abs(difference) * 1000} className="mt-10" />
               <div className="mt-10 flex flex-col items-center gap-4">
-                <Button onClick={resetGame} size="lg" variant="secondary" className="rounded-full px-8 font-mono uppercase tracking-widest">
+                <Button onClick={resetGame} size="lg" variant="secondary" className="rounded-full px-8 ">
                   {c.tryAgain}
                 </Button>
               </div>
@@ -218,7 +220,7 @@ export default function TimePerceptionTest() {
                 )}
               >
                 {gameState === 'idle' ? (
-                  <span className="text-sm font-mono tracking-[0.2em] uppercase font-bold">{c.start}</span>
+                  <span className="text-sm font-bold">{c.start}</span>
                 ) : (
                   <div className="w-4 h-4 bg-primary rounded-full group-active:scale-150 transition-transform" />
                 )}
@@ -229,7 +231,7 @@ export default function TimePerceptionTest() {
               </button>
 
               <div className="mt-12 text-center pointer-events-none">
-                <p className="text-xs font-mono text-muted-foreground tracking-[0.3em] uppercase">
+                <p className="text-xs text-muted-foreground ">
                   {gameState === 'idle' ? t.stopAt(targetDuration) : t.stopNow}
                 </p>
               </div>

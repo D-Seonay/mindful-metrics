@@ -2,115 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Test Suite Design System - Scandinavian/Apple-like aesthetic */
+/* Design tokens: sports timing. Navy ink, chalk, stopwatch yellow, start-light signals. */
 
 @layer base {
   :root {
-    /* Base colors - Off-white warm theme */
-    --background: 40 20% 98%;
-    --foreground: 220 15% 15%;
+    /* Light: chalk paper, ink text. The yellow stays a highlight, never a text colour. */
+    --background: 210 29% 95%;
+    --foreground: 216 50% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 15%;
+    --card-foreground: 216 50% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 15%;
+    --popover-foreground: 216 50% 12%;
 
-    /* Primary - Blue glacier (neutral accent) */
-    --primary: 200 30% 60%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 216 50% 12%;
+    --primary-foreground: 45 32% 93%;
 
-    /* Secondary - Light gray */
-    --secondary: 220 10% 94%;
-    --secondary-foreground: 220 15% 25%;
+    --secondary: 213 27% 89%;
+    --secondary-foreground: 216 50% 12%;
 
-    /* Muted - Soft gray */
-    --muted: 220 10% 92%;
-    --muted-foreground: 220 10% 50%;
+    --muted: 213 27% 90%;
+    --muted-foreground: 216 18% 38%;
 
-    /* Accent colors for states */
-    --accent: 200 25% 92%;
-    --accent-foreground: 200 30% 30%;
+    --accent: 46 100% 82%;
+    --accent-foreground: 216 50% 12%;
 
-    /* Success - Mint green */
-    --success: 160 50% 50%;
+    /* Start lights: go, hold, false start */
+    --success: 153 60% 34%;
     --success-foreground: 0 0% 100%;
-
-    /* Warning/Wait - Coral red */
-    --warning: 10 70% 65%;
+    --warning: 4 80% 52%;
     --warning-foreground: 0 0% 100%;
-
-    /* Error - Vivid red */
-    --destructive: 0 75% 55%;
+    --destructive: 4 80% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 200 30% 60%;
+    --border: 213 24% 82%;
+    --input: 213 24% 82%;
+    --ring: 216 50% 12%;
+
+    /* Stopwatch yellow, identical in both modes */
+    --signal: 46 100% 62%;
+    --signal-foreground: 216 50% 12%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 210 29% 97%;
+    --sidebar-foreground: 216 50% 12%;
+    --sidebar-primary: 216 50% 12%;
+    --sidebar-primary-foreground: 45 32% 93%;
+    --sidebar-accent: 213 27% 90%;
+    --sidebar-accent-foreground: 216 50% 12%;
+    --sidebar-border: 213 24% 82%;
+    --sidebar-ring: 216 50% 12%;
   }
 
   .dark {
-    /* Dark mode - Anthracite gray */
-    --background: 220 15% 10%;
-    --foreground: 220 10% 92%;
+    /* Dark: stadium at night. Navy ink, chalk text, stopwatch yellow. */
+    --background: 216 50% 12%;
+    --foreground: 45 32% 93%;
 
-    --card: 220 15% 13%;
-    --card-foreground: 220 10% 92%;
+    --card: 216 46% 17%;
+    --card-foreground: 45 32% 93%;
 
-    --popover: 220 15% 13%;
-    --popover-foreground: 220 10% 92%;
+    --popover: 216 46% 17%;
+    --popover-foreground: 45 32% 93%;
 
-    /* Primary - Blue glacier */
-    --primary: 200 35% 55%;
-    --primary-foreground: 220 15% 10%;
+    --primary: 46 100% 62%;
+    --primary-foreground: 216 50% 12%;
 
-    /* Secondary */
-    --secondary: 220 15% 18%;
-    --secondary-foreground: 220 10% 85%;
+    --secondary: 216 40% 21%;
+    --secondary-foreground: 45 32% 90%;
 
-    /* Muted */
-    --muted: 220 15% 20%;
-    --muted-foreground: 220 10% 55%;
+    --muted: 216 38% 22%;
+    --muted-foreground: 216 25% 70%;
 
-    /* Accent */
-    --accent: 200 20% 20%;
-    --accent-foreground: 200 30% 80%;
+    --accent: 216 40% 25%;
+    --accent-foreground: 45 32% 93%;
 
-    /* Success - Mint green */
-    --success: 160 45% 45%;
-    --success-foreground: 0 0% 100%;
-
-    /* Warning - Coral */
-    --warning: 10 65% 55%;
-    --warning-foreground: 0 0% 100%;
-
-    /* Error */
-    --destructive: 0 70% 50%;
+    --success: 153 62% 51%;
+    --success-foreground: 216 50% 12%;
+    --warning: 4 100% 65%;
+    --warning-foreground: 216 50% 12%;
+    --destructive: 4 85% 58%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 20%;
-    --input: 220 15% 20%;
-    --ring: 200 35% 55%;
+    --border: 216 36% 26%;
+    --input: 216 36% 26%;
+    --ring: 46 100% 62%;
 
-    --sidebar-background: 220 15% 8%;
-    --sidebar-foreground: 220 10% 85%;
-    --sidebar-primary: 200 35% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 220 10% 85%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 200 35% 55%;
+    --sidebar-background: 216 50% 10%;
+    --sidebar-foreground: 45 32% 90%;
+    --sidebar-primary: 46 100% 62%;
+    --sidebar-primary-foreground: 216 50% 12%;
+    --sidebar-accent: 216 40% 21%;
+    --sidebar-accent-foreground: 45 32% 90%;
+    --sidebar-border: 216 36% 26%;
+    --sidebar-ring: 46 100% 62%;
   }
 
   [data-theme='blue'] {
@@ -200,7 +187,7 @@
   }
 
   html {
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-body), system-ui, sans-serif;
   }
 
   body {

@@ -11,7 +11,7 @@ const gradeColor: Record<Grade, string> = {
   A: "#34d399",
   B: "#38bdf8",
   C: "#a78bfa",
-  D: "#a1a1aa",
+  D: "#9fb0c8",
 };
 
 export default async function Image({ params }: { params: Promise<{ test: string; score: string }> }) {
@@ -22,7 +22,7 @@ export default async function Image({ params }: { params: Promise<{ test: string
   if (!test || score === null) {
     return new ImageResponse(
       (
-        <div style={{ display: "flex", width: "100%", height: "100%", background: "#09090b", color: "#f4f4f5", fontSize: 72, fontWeight: 900, alignItems: "center", justifyContent: "center" }}>
+        <div style={{ display: "flex", width: "100%", height: "100%", background: "#0f1b2d", color: "#f2efe6", fontSize: 72, fontWeight: 900, alignItems: "center", justifyContent: "center" }}>
           MINDFUL METRICS
         </div>
       ),
@@ -44,30 +44,30 @@ export default async function Image({ params }: { params: Promise<{ test: string
           width: "100%",
           height: "100%",
           padding: 64,
-          background: "#09090b",
-          color: "#f4f4f5",
+          background: "#0f1b2d",
+          color: "#f2efe6",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ width: 28, height: 28, borderRadius: 14, background: "#3b82f6" }} />
+            <div style={{ width: 28, height: 28, borderRadius: 14, background: "#ffd23f" }} />
             <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.02em" }}>MINDFUL METRICS</div>
           </div>
-          <div style={{ fontSize: 26, color: "#a1a1aa", letterSpacing: "0.2em" }}>
+          <div style={{ fontSize: 26, color: "#9fb0c8", letterSpacing: "0.2em" }}>
             {test.name.en.toUpperCase()}
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 28, color: "#a1a1aa", letterSpacing: "0.15em" }}>
+            <div style={{ fontSize: 28, color: "#9fb0c8", letterSpacing: "0.15em" }}>
               {test.metric.en.toUpperCase()}
             </div>
             <div style={{ fontSize: 170, fontWeight: 900, letterSpacing: "-0.05em", lineHeight: 1.05 }}>
               {test.format(score)}
             </div>
             {percentile !== null ? (
-              <div style={{ fontSize: 32, color: "#d4d4d8" }}>
+              <div style={{ fontSize: 32, color: "#d8dde6" }}>
                 {`Better than ~${percentile}% of people (estimate)`}
               </div>
             ) : null}
@@ -92,7 +92,7 @@ export default async function Image({ params }: { params: Promise<{ test: string
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ fontSize: 44, fontWeight: 800, color }}>Can you beat it?</div>
-          <div style={{ fontSize: 26, color: "#71717a" }}>{SITE_HOST}</div>
+          <div style={{ fontSize: 26, color: "#7f93b2" }}>{SITE_HOST}</div>
         </div>
       </div>
     ),

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -219,26 +221,23 @@ export default function PeripheralVision() {
         
         {/* Header & HUD */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
-          <div>
-            <h1 className="text-2xl font-bold mb-1 font-mono tracking-tight uppercase">{t.title}</h1>
-            <p className="text-sm text-muted-foreground font-mono tracking-widest uppercase">{t.subtitle}</p>
-          </div>
+          <p className="text-sm text-muted-foreground">{t.subtitle}</p>
 
-          <div className="flex justify-between sm:justify-start items-center gap-4 sm:gap-12 font-mono w-full sm:w-auto">
+          <div className="flex justify-between sm:justify-start items-center gap-4 sm:gap-12 w-full sm:w-auto">
             <div className="flex flex-col">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.target}</span>
+              <span className="text-xs text-muted-foreground mb-1">{t.target}</span>
               <span className="text-2xl font-bold tabular-nums">
                 {currentTarget}/{TOTAL_TARGETS}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.avgTime}</span>
+              <span className="text-xs text-muted-foreground mb-1">{t.avgTime}</span>
               <span className="text-2xl font-bold tabular-nums text-primary">
                 {stats.averageTime}ms
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.accuracy}</span>
+              <span className="text-xs text-muted-foreground mb-1">{c.accuracy}</span>
               <span className="text-2xl font-bold tabular-nums">
                 {stats.accuracy}%
               </span>
@@ -248,10 +247,10 @@ export default function PeripheralVision() {
                 variant="ghost"
                 size="sm"
                 onClick={resetGame}
-                className="h-8 px-3 text-xs font-mono text-muted-foreground hover:text-foreground"
+                className="h-8 px-3 text-xs text-muted-foreground hover:text-foreground"
               >
                 <RotateCcw className="h-3 w-3 mr-2" />
-                {c.restart.toUpperCase()}
+                {c.restart}
               </Button>
             </div>
           </div>
@@ -273,16 +272,16 @@ export default function PeripheralVision() {
               <div className="m-auto text-center p-6 sm:p-12">
                 <div className="grid grid-cols-2 gap-8 sm:gap-12 mb-12">
                   <div className="space-y-2">
-                    <div className="text-xs text-muted-foreground uppercase tracking-widest font-mono">{t.averageReaction}</div>
-                    <div className="text-4xl sm:text-6xl font-bold text-primary font-mono tabular-nums">{stats.averageTime}ms</div>
+                    <div className="text-xs text-muted-foreground ">{t.averageReaction}</div>
+                    <div className="text-4xl sm:text-6xl font-bold text-primary tabular-nums font-display">{stats.averageTime}ms</div>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-xs text-muted-foreground uppercase tracking-widest font-mono">{c.accuracy}</div>
-                    <div className="text-4xl sm:text-6xl font-bold font-mono tabular-nums">{stats.accuracy}%</div>
+                    <div className="text-xs text-muted-foreground ">{c.accuracy}</div>
+                    <div className="text-4xl sm:text-6xl font-bold tabular-nums font-display">{stats.accuracy}%</div>
                   </div>
                 </div>
                 <ResultShare slug="peripheral-vision" score={stats.averageTime} className="mt-10" />
-                <Button onClick={resetGame} size="lg" variant="secondary" className="mt-10 rounded-full px-8 font-mono uppercase tracking-widest">
+                <Button onClick={resetGame} size="lg" variant="secondary" className="mt-10 rounded-full px-8 ">
                   {c.tryAgain}
                 </Button>
               </div>
@@ -292,14 +291,14 @@ export default function PeripheralVision() {
               {/* Instructions Overlay (only when idle) */}
               {gameState === 'idle' && (
                 <div className="absolute inset-x-0 top-1/4 flex justify-center pointer-events-none">
-                  <p className="text-zinc-500 font-mono text-sm tracking-widest uppercase animate-pulse">
+                  <p className="text-muted-foreground text-sm animate-pulse">
                     {t.hoverToArm}
                   </p>
                 </div>
               )}
               {gameState === 'ready' && (
                 <div className="absolute inset-x-0 top-1/4 flex justify-center pointer-events-none">
-                  <p className="text-zinc-500 font-mono text-sm tracking-widest uppercase">
+                  <p className="text-muted-foreground text-sm ">
                     {t.returnToCenter}
                   </p>
                 </div>
@@ -314,14 +313,14 @@ export default function PeripheralVision() {
                 {/* Visual indicator of the center */}
                 <div className={cn(
                   "w-4 h-4 rounded-full transition-all duration-300",
-                  (gameState === 'idle' || gameState === 'ready') ? "bg-zinc-600 scale-100 animate-pulse" : 
-                  gameState === 'arming' ? "bg-zinc-100 scale-50 shadow-[0_0_15px_rgba(255,255,255,0.5)]" : 
-                  "bg-zinc-800 scale-50 opacity-20"
+                  (gameState === 'idle' || gameState === 'ready') ? "bg-muted-foreground/60 scale-100 animate-pulse" : 
+                  gameState === 'arming' ? "bg-foreground scale-50 shadow-[0_0_15px_rgba(255,255,255,0.5)]" : 
+                  "bg-muted scale-50 opacity-20"
                 )} />
                 
                 {/* Arming progress ring (visual fluff) */}
                 {gameState === 'arming' && (
-                  <div className="absolute inset-0 rounded-full border border-zinc-700 animate-[spin_3s_linear_infinite]" />
+                  <div className="absolute inset-0 rounded-full border border-border animate-[spin_3s_linear_infinite]" />
                 )}
               </div>
 
