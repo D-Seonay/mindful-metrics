@@ -116,9 +116,9 @@ export function CognitiveProfile() {
         </div>
 
         <div className="text-center md:text-left">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{t.title}</div>
+          <div className="text-xs text-muted-foreground">{t.title}</div>
           <div className="mt-1 flex items-baseline justify-center gap-2 md:justify-start">
-            <span className="text-6xl font-black tabular-nums tracking-tight text-primary sm:text-7xl">
+            <span className="text-6xl font-black tabular-nums tracking-tight text-primary sm:text-7xl font-display">
               {score ?? "--"}
             </span>
             <span className="text-lg font-medium text-muted-foreground">{t.outOf}</span>
@@ -144,7 +144,7 @@ export function CognitiveProfile() {
 
           {missing.length > 0 && (
             <div className="mt-5">
-              <div className="mb-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{t.next}</div>
+              <div className="mb-2 text-xs text-muted-foreground">{t.next}</div>
               <div className="flex flex-wrap justify-center gap-2 md:justify-start">
                 {missing.map((slug) => (
                   <Button key={slug} asChild size="sm" variant="secondary" className="rounded-full">

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, useRef, useCallback } from "react";
 
 import {
@@ -258,7 +260,7 @@ const ColorSensitivityTest: React.FC = () => {
           "flex items-center justify-center gap-2 md:gap-4 mb-6 md:mb-12 p-2 rounded-xl bg-secondary border border-border transition-opacity duration-300",
           isGameStarted ? "opacity-0 pointer-events-none" : "opacity-100"
         )}>
-          <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest px-2 border-r border-border">{t.difficulty}</span>
+          <span className="text-xs font-medium text-muted-foreground px-2 border-r border-border">{t.difficulty}</span>
           <div className="flex gap-1">
             {(["facile", "normal", "difficile"] as Difficulty[]).map(opt => (
               <Button 
@@ -266,7 +268,7 @@ const ColorSensitivityTest: React.FC = () => {
                 variant={difficulty === opt ? 'secondary' : 'ghost'} 
                 size="sm"
                 onClick={() => setDifficulty(opt)}
-                className="h-8 px-2 md:px-3 text-[10px] md:text-xs uppercase"
+                className="h-8 px-2 md:px-3 text-xs md:text-xs "
               >
                 {t.difficultyLabel[opt]}
               </Button>
@@ -277,13 +279,13 @@ const ColorSensitivityTest: React.FC = () => {
         {/* HUD Stats */}
         <div className="flex justify-between sm:justify-start gap-4 sm:gap-12 mb-4 md:mb-8">
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.level}</span>
+            <span className="text-xs text-muted-foreground mb-1">{c.level}</span>
             <span className="text-xl md:text-2xl font-bold tabular-nums">
               {level}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">
+            <span className="text-xs text-muted-foreground mb-1">
               {difficulty === "facile" ? t.lives : c.time}
             </span>
             <span className={cn(
@@ -294,7 +296,7 @@ const ColorSensitivityTest: React.FC = () => {
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.best}</span>
+            <span className="text-xs text-muted-foreground mb-1">{c.best}</span>
             <span className="text-xl md:text-2xl font-bold tabular-nums">
               {bestScore}
             </span>
@@ -304,10 +306,10 @@ const ColorSensitivityTest: React.FC = () => {
               variant="ghost"
               size="sm"
               onClick={resetGame}
-              className="h-8 px-2 md:px-3 text-[10px] md:text-xs text-muted-foreground hover:text-foreground"
+              className="h-8 px-2 md:px-3 text-xs md:text-xs text-muted-foreground hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3 mr-1 md:mr-2" />
-              {c.restart.toUpperCase()}
+              {c.restart}
             </Button>
           </div>
         </div>
@@ -315,10 +317,10 @@ const ColorSensitivityTest: React.FC = () => {
         <div className="flex-1 relative min-h-0">
           {!isGameStarted && !isGameOver && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-background/50 rounded-2xl">
-              <Button onClick={startGame} size="lg" className="rounded-full px-8 md:px-12 h-12 md:h-16 text-base md:text-lg uppercase tracking-[0.2em] shadow-2xl">
+              <Button onClick={startGame} size="lg" className="rounded-full px-8 md:px-12 h-12 md:h-16 text-base md:text-lg shadow-2xl">
                 {c.startTest}
               </Button>
-              <p className="mt-4 md:mt-6 text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest text-center">{t.hint}</p>
+              <p className="mt-4 md:mt-6 text-xs md:text-xs text-muted-foreground text-center">{t.hint}</p>
             </div>
           )}
 
@@ -327,20 +329,20 @@ const ColorSensitivityTest: React.FC = () => {
               <div className="text-center w-full max-w-3xl p-6 sm:p-12">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 items-center mb-8 md:mb-12">
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.levelReached}</div>
-                    <div className="text-4xl sm:text-6xl font-bold text-primary">{gameResult}</div>
+                    <div className="text-xs text-muted-foreground font-medium">{t.levelReached}</div>
+                    <div className="text-4xl sm:text-6xl font-bold text-primary font-display">{gameResult}</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.difficulty}</div>
-                    <div className="text-2xl sm:text-4xl font-bold uppercase">{t.difficultyLabel[difficulty]}</div>
+                    <div className="text-xs text-muted-foreground font-medium">{t.difficulty}</div>
+                    <div className="text-2xl sm:text-4xl font-bold font-display">{t.difficultyLabel[difficulty]}</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.personalBest}</div>
-                    <div className="text-2xl sm:text-4xl font-bold tabular-nums">{bestScore}</div>
+                    <div className="text-xs text-muted-foreground font-medium">{t.personalBest}</div>
+                    <div className="text-2xl sm:text-4xl font-bold tabular-nums font-display">{bestScore}</div>
                   </div>
                 </div>
                 <ResultShare slug="color-vision" score={gameResult} className="mt-10" />
-                <Button onClick={startGame} size="lg" variant="secondary" className="mt-10 rounded-full px-8 uppercase tracking-widest">
+                <Button onClick={startGame} size="lg" variant="secondary" className="mt-10 rounded-full px-8 ">
                   {c.tryAgain}
                 </Button>
               </div>

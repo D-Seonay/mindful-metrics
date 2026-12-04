@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -226,7 +228,7 @@ const ColorMemory: React.FC = () => {
     if (score > highScore) {
       setHighScore(score);
       toast({
-        title: t.newBest.toUpperCase(),
+        title: t.newBest,
         description: t.reached(score),
       });
     }
@@ -243,7 +245,7 @@ const ColorMemory: React.FC = () => {
         (gameState === "SHOWING" || gameState === "PLAYING") ? "opacity-0 pointer-events-none scale-95" : "opacity-100 scale-100"
       )}>
         <div className="flex items-center gap-4 flex-1 max-w-xs">
-          <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest whitespace-nowrap">{t.baseSpeed}</span>
+          <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">{t.baseSpeed}</span>
           <Slider 
             value={[speed]} 
             min={300} 
@@ -252,22 +254,22 @@ const ColorMemory: React.FC = () => {
             onValueChange={(val) => setSpeed(val[0])}
             className="flex-1"
           />
-          <span className="text-[10px] font-medium text-muted-foreground w-12">{speed}ms</span>
+          <span className="text-xs font-medium text-muted-foreground w-12">{speed}ms</span>
         </div>
         
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 mr-4">
-            <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest">{t.hints}</span>
+            <span className="text-xs font-medium text-muted-foreground ">{t.hints}</span>
             <Button 
               variant={showKeyHints ? "secondary" : "ghost"} 
               size="sm" 
               onClick={() => setShowKeyHints(!showKeyHints)}
-              className="h-7 text-[10px]"
+              className="h-7 text-xs"
             >
-              {(showKeyHints ? t.on : t.off).toUpperCase()}
+              {(showKeyHints ? t.on : t.off)}
             </Button>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => setSpeed(INITIAL_SPEED)} className="h-8 text-[10px] font-medium uppercase tracking-wider">
+          <Button variant="ghost" size="sm" onClick={() => setSpeed(INITIAL_SPEED)} className="h-8 text-xs font-medium ">
             {t.resetSpeed}
           </Button>
         </div>
@@ -276,22 +278,22 @@ const ColorMemory: React.FC = () => {
       {/* HUD Stats */}
       <div className="flex justify-between sm:justify-start gap-4 sm:gap-12 mb-8 items-end">
         <div className="flex flex-col">
-          <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.level}</span>
+          <span className="text-xs text-muted-foreground mb-1">{c.level}</span>
           <span className="text-xl md:text-2xl font-bold tabular-nums text-primary">
             {score}
           </span>
         </div>
         <div className="flex flex-col flex-1 max-w-[200px]">
           <div className="flex justify-between mb-1">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{t.sequence}</span>
-            <span className="text-[10px] font-bold tabular-nums">
+            <span className="text-xs text-muted-foreground ">{t.sequence}</span>
+            <span className="text-xs font-bold tabular-nums">
               {userSequence.length}/{sequence.length}
             </span>
           </div>
           <Progress value={progress} className="h-1.5" />
         </div>
         <div className="flex flex-col">
-          <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.highScore}</span>
+          <span className="text-xs text-muted-foreground mb-1">{t.highScore}</span>
           <span className="text-xl md:text-2xl font-bold tabular-nums text-muted-foreground">
             {highScore}
           </span>
@@ -301,10 +303,10 @@ const ColorMemory: React.FC = () => {
             variant="ghost"
             size="sm"
             onClick={startGame}
-            className="h-8 px-2 md:px-3 text-[10px] md:text-xs text-muted-foreground hover:text-foreground"
+            className="h-8 px-2 md:px-3 text-xs md:text-xs text-muted-foreground hover:text-foreground"
           >
             <RotateCcw className="h-3 w-3 mr-1 md:mr-2" />
-            {c.restart.toUpperCase()}
+            {c.restart}
           </Button>
         </div>
       </div>
@@ -320,11 +322,11 @@ const ColorMemory: React.FC = () => {
             >
               <div className="max-w-md text-center px-6">
                 <Brain className="h-16 w-16 text-primary mx-auto mb-6 opacity-50" />
-                <h2 className="text-2xl font-bold tracking-tight uppercase mb-4">{t.title}</h2>
-                <p className="text-sm text-muted-foreground uppercase tracking-widest leading-relaxed mb-8">
+                <h2 className="text-2xl font-bold tracking-tight mb-4">{t.title}</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-8">
                   {t.instructions}
                 </p>
-                <Button onClick={startGame} size="lg" className="rounded-full px-12 h-16 text-lg uppercase tracking-[0.2em] shadow-2xl">
+                <Button onClick={startGame} size="lg" className="rounded-full px-12 h-16 text-lg shadow-2xl">
                   <Play className="mr-2 h-5 w-5" /> {c.startTest}
                 </Button>
               </div>
@@ -341,16 +343,16 @@ const ColorMemory: React.FC = () => {
                 <Trophy className="h-16 w-16 text-primary mx-auto mb-6" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-12">
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.levelReached}</div>
-                    <div className="text-4xl sm:text-7xl font-bold text-primary tabular-nums">{score}</div>
+                    <div className="text-xs text-muted-foreground font-medium">{t.levelReached}</div>
+                    <div className="text-4xl sm:text-7xl font-bold text-primary tabular-nums font-display">{score}</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.personalBest}</div>
-                    <div className="text-2xl sm:text-5xl font-bold tabular-nums text-muted-foreground">{highScore}</div>
+                    <div className="text-xs text-muted-foreground font-medium">{t.personalBest}</div>
+                    <div className="text-2xl sm:text-5xl font-bold tabular-nums text-muted-foreground font-display">{highScore}</div>
                   </div>
                 </div>
                 <ResultShare slug="color-memory" score={score} className="mt-10" />
-                <Button onClick={startGame} size="lg" variant="secondary" className="mt-10 rounded-full px-8 uppercase tracking-widest">
+                <Button onClick={startGame} size="lg" variant="secondary" className="mt-10 rounded-full px-8 ">
                   {c.tryAgain}
                 </Button>
               </div>
@@ -372,7 +374,7 @@ const ColorMemory: React.FC = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className="flex items-center gap-2 text-primary text-xs uppercase tracking-[0.3em] animate-pulse"
+                  className="flex items-center gap-2 text-primary text-xs animate-pulse"
                 >
                   <Sparkles className="h-4 w-4" /> {t.watching}
                 </motion.div>
@@ -383,7 +385,7 @@ const ColorMemory: React.FC = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className="text-muted-foreground text-xs uppercase tracking-[0.3em]"
+                  className="text-muted-foreground text-xs "
                 >
                    {t.yourTurn}
                 </motion.div>
@@ -420,7 +422,7 @@ const ColorMemory: React.FC = () => {
                 }}
               >
                 {showKeyHints && (
-                  <span className="absolute top-2 left-2 text-[10px] font-bold text-white/50 mix-blend-difference">
+                  <span className="absolute top-2 left-2 text-xs font-bold text-white/50 mix-blend-difference">
                     {index + 1}
                   </span>
                 )}

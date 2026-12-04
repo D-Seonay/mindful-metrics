@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -282,7 +284,7 @@ export default function TypingTest() {
               variant={language === 'fr' ? 'secondary' : 'ghost'} 
               size="sm" 
               onClick={() => handleLanguageChange('fr')}
-              className="h-8 text-xs font-mono"
+              className="h-8 text-xs "
             >
               FR
             </Button>
@@ -290,7 +292,7 @@ export default function TypingTest() {
               variant={language === 'en' ? 'secondary' : 'ghost'} 
               size="sm" 
               onClick={() => handleLanguageChange('en')}
-              className="h-8 text-xs font-mono"
+              className="h-8 text-xs "
             >
               EN
             </Button>
@@ -300,13 +302,13 @@ export default function TypingTest() {
 
           <div className="flex items-center gap-4">
             <ToggleGroup type="single" value={testMode} onValueChange={(value: TestMode) => value && setTestMode(value)} className="bg-transparent">
-              <ToggleGroupItem value="time" className="h-8 px-3 text-xs font-mono data-[state=on]:bg-secondary">
+              <ToggleGroupItem value="time" className="h-8 px-3 text-xs data-[state=on]:bg-secondary">
                 <Timer className="h-3 w-3 mr-2" />
-                {t.modeTime.toUpperCase()}
+                {t.modeTime}
               </ToggleGroupItem>
-              <ToggleGroupItem value="words" className="h-8 px-3 text-xs font-mono data-[state=on]:bg-secondary">
+              <ToggleGroupItem value="words" className="h-8 px-3 text-xs data-[state=on]:bg-secondary">
                 <Pilcrow className="h-3 w-3 mr-2" />
-                {t.modeWords.toUpperCase()}
+                {t.modeWords}
               </ToggleGroupItem>
             </ToggleGroup>
 
@@ -317,7 +319,7 @@ export default function TypingTest() {
                   variant={(testMode === 'time' ? timeOption : wordsOption) === option ? 'secondary' : 'ghost'} 
                   size="sm"
                   onClick={() => testMode === 'time' ? setTimeOption(option) : setWordsOption(option)}
-                  className="h-8 px-3 text-xs font-mono"
+                  className="h-8 px-3 text-xs "
                 >
                   {option}
                 </Button>
@@ -332,29 +334,29 @@ export default function TypingTest() {
               variant={includePunctuation ? 'secondary' : 'ghost'}
               size="sm"
               onClick={() => setIncludePunctuation(!includePunctuation)}
-              className="h-8 px-3 text-xs font-mono"
+              className="h-8 px-3 text-xs "
             >
-              {t.punctuation.toUpperCase()}
+              {t.punctuation}
             </Button>
           </div>
         </div>
 
         {/* HUD Stats */}
-        <div className="flex justify-between sm:justify-start gap-4 sm:gap-12 mb-8 font-mono">
+        <div className="flex justify-between sm:justify-start gap-4 sm:gap-12 mb-8 ">
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.time}</span>
+            <span className="text-xs text-muted-foreground mb-1">{t.time}</span>
             <span className="text-2xl font-bold tabular-nums text-primary">
               {formatTime(elapsedTime)}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.wpm}</span>
+            <span className="text-xs text-muted-foreground mb-1">{t.wpm}</span>
             <span className="text-2xl font-bold tabular-nums">
               {stats.wpm}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.accuracy}</span>
+            <span className="text-xs text-muted-foreground mb-1">{t.accuracy}</span>
             <span className="text-2xl font-bold tabular-nums">
               {stats.accuracy}%
             </span>
@@ -364,10 +366,10 @@ export default function TypingTest() {
               variant="ghost"
               size="sm"
               onClick={() => resetGame()}
-              className="h-8 px-3 text-xs font-mono text-muted-foreground hover:text-foreground"
+              className="h-8 px-3 text-xs text-muted-foreground hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3 mr-2" />
-              {t.restart.toUpperCase()}
+              {t.restart}
             </Button>
           </div>
         </div>
@@ -378,24 +380,24 @@ export default function TypingTest() {
             <div className="p-6 sm:p-12 rounded-2xl bg-secondary/10 border border-border/50 text-center result-display">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest">{t.resultsTitle}</div>
-                  <div className="text-6xl font-bold text-primary">{stats.wpm}</div>
+                  <div className="text-xs text-muted-foreground ">{t.resultsTitle}</div>
+                  <div className="text-6xl font-bold text-primary font-display">{stats.wpm}</div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest">{t.resultsAccuracy}</div>
-                  <div className="text-4xl font-bold">{stats.accuracy}%</div>
+                  <div className="text-xs text-muted-foreground ">{t.resultsAccuracy}</div>
+                  <div className="text-4xl font-bold font-display">{stats.accuracy}%</div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest">{t.resultsTime}</div>
-                  <div className="text-4xl font-bold tabular-nums">{elapsedTime.toFixed(1)}s</div>
+                  <div className="text-xs text-muted-foreground ">{t.resultsTime}</div>
+                  <div className="text-4xl font-bold tabular-nums font-display">{elapsedTime.toFixed(1)}s</div>
                 </div>
               </div>
               <ResultShare slug="typing" score={stats.wpm} className="mt-10" />
               <div className="mt-10 flex flex-col items-center gap-4">
-                <Button onClick={resetGame} size="lg" variant="secondary" className="rounded-full px-8 font-mono">
-                  {t.restart.toUpperCase()}
+                <Button onClick={resetGame} size="lg" variant="secondary" className="rounded-full px-8 ">
+                  {t.restart}
                 </Button>
-                <p className="text-xs text-muted-foreground font-mono" dangerouslySetInnerHTML={{ __html: t.restartHint }}></p>
+                <p className="text-xs text-muted-foreground " dangerouslySetInnerHTML={{ __html: t.restartHint }}></p>
               </div>
             </div>
           ) : (
@@ -440,7 +442,7 @@ export default function TypingTest() {
               {!isFocused && (
                 <div className="absolute inset-0 flex items-center justify-center z-10">
                   <div className="bg-background/80 backdrop-blur-sm px-6 py-3 rounded-full border border-border shadow-xl">
-                    <p className="text-sm font-mono tracking-widest uppercase">{t.clickToFocus}</p>
+                    <p className="text-sm ">{t.clickToFocus}</p>
                   </div>
                 </div>
               )}
@@ -463,7 +465,7 @@ export default function TypingTest() {
 
           {gameState === 'idle' && isFocused && (
             <div className="mt-8 text-center animate-in fade-in slide-in-from-bottom-4 duration-1000">
-              <p className="text-xs font-mono text-muted-foreground tracking-[0.2em] uppercase">
+              <p className="text-xs text-muted-foreground ">
                 {t.startTyping}
               </p>
             </div>

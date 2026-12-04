@@ -225,7 +225,7 @@ const CircleMemoryTest: React.FC = () => {
 
     if (average > 90) {
       toast({
-        title: t.exceptional.toUpperCase(),
+        title: t.exceptional,
         description: t.finalAverageToast(average),
       });
     }
@@ -256,8 +256,8 @@ const CircleMemoryTest: React.FC = () => {
       {/* HUD */}
       <div className="w-full flex justify-between items-center mb-12">
         <div className="flex flex-col">
-          <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.session}</span>
-          <span className="text-xl font-bold uppercase tracking-tight text-primary">
+          <span className="text-xs text-muted-foreground mb-1">{t.session}</span>
+          <span className="text-xl font-bold tracking-tight text-primary">
             {gameState === 'idle' ? t.ready : t.roundOf(round, DIFFICULTY_SETTINGS[difficulty].rounds)}
           </span>
         </div>
@@ -271,7 +271,7 @@ const CircleMemoryTest: React.FC = () => {
               exit={{ opacity: 0, y: -10 }}
               className="flex flex-col items-end"
             >
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.memorizing}</span>
+              <span className="text-xs text-muted-foreground mb-1">{t.memorizing}</span>
               <span className={cn(
                 "text-3xl font-bold tabular-nums",
                 timeLeft <= 3 ? "text-destructive animate-pulse" : "text-primary"
@@ -289,10 +289,10 @@ const CircleMemoryTest: React.FC = () => {
               exit={{ opacity: 0, y: -10 }}
               className="flex flex-col items-end"
             >
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.roundScore}</span>
+              <span className="text-xs text-muted-foreground mb-1">{t.roundScore}</span>
               <div className="flex items-center gap-3">
                 {streak > 1 && (
-                  <div className="flex items-center gap-1 px-2 py-0.5 bg-amber-500 text-white rounded-full text-[10px] font-bold">
+                  <div className="flex items-center gap-1 px-2 py-0.5 bg-amber-500 text-white rounded-full text-xs font-bold">
                     <Zap className="h-3 w-3 fill-current" /> x{streak}
                   </div>
                 )}
@@ -310,7 +310,7 @@ const CircleMemoryTest: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               className="flex flex-col items-end"
             >
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.finalAverage}</span>
+              <span className="text-xs text-muted-foreground mb-1">{t.finalAverage}</span>
               <span className="text-3xl font-bold text-primary tabular-nums">
                 {finalScore}/100
               </span>
@@ -342,7 +342,7 @@ const CircleMemoryTest: React.FC = () => {
                       key={d}
                       onClick={() => setDifficulty(d)}
                       className={cn(
-                        "px-6 py-2 rounded-full text-[10px] uppercase tracking-widest transition-all",
+                        "px-6 py-2 rounded-full text-xs transition-all",
                         difficulty === d 
                           ? "bg-primary text-primary-foreground font-bold shadow-sm" 
                           : "text-muted-foreground hover:text-foreground"
@@ -353,12 +353,12 @@ const CircleMemoryTest: React.FC = () => {
                   ))}
                 </div>
 
-                <Button onClick={initGame} size="lg" className="rounded-full px-12 h-16 font-mono text-lg uppercase tracking-[0.2em] shadow-2xl hover:scale-105 transition-transform">
+                <Button onClick={initGame} size="lg" className="rounded-full px-12 h-16 text-lg shadow-2xl hover:scale-105 transition-transform">
                   {c.startTest}
                 </Button>
               </div>
 
-              <p className="mt-8 text-[10px] font-mono text-muted-foreground uppercase tracking-[0.3em] max-w-xs mx-auto leading-loose">
+              <p className="mt-8 text-xs text-muted-foreground max-w-xs mx-auto leading-loose">
                 {t.intro(DIFFICULTY_SETTINGS[difficulty].rounds)}
               </p>
             </motion.div>
@@ -392,7 +392,7 @@ const CircleMemoryTest: React.FC = () => {
                   style={{ backgroundColor: oklchToString(userGuessColor) }}
                 >
                   <div className="absolute inset-0 flex items-center justify-center bg-black/20 rounded-[inherit]">
-                    <span className="text-[10px] font-mono text-white uppercase tracking-tighter">{t.yourGuess}</span>
+                    <span className="text-xs text-white tracking-tighter">{t.yourGuess}</span>
                   </div>
                 </div>
               )}
@@ -404,12 +404,12 @@ const CircleMemoryTest: React.FC = () => {
                 <Button 
                   variant="outline" 
                   onClick={handleSkipMemorize}
-                  className="rounded-full px-8 h-12 font-mono text-[10px] uppercase tracking-[0.2em] border-primary/30 hover:bg-primary/10 transition-all duration-300 group"
+                  className="rounded-full px-8 h-12 text-xs border-primary/30 hover:bg-primary/10 transition-all duration-300 group"
                 >
                   <Brain className="mr-2 h-3.5 w-3.5 text-primary/60 group-hover:text-primary" />
                   {t.skip}
                 </Button>
-                <div className="flex items-center gap-2 text-[8px] font-mono text-muted-foreground uppercase tracking-widest opacity-50">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground opacity-50">
                   {t.press} <span className="px-1.5 py-0.5 rounded border border-border bg-secondary/30 text-foreground font-bold">{t.spaceKey}</span>
                 </div>
               </div>
@@ -441,8 +441,8 @@ const CircleMemoryTest: React.FC = () => {
                     { label: t.lightness, value: userGuessColor.l, max: 1, step: 0.01, unit: '', key: 'l', ref: lightSliderRef, gradient: `linear-gradient(to right, #000000, oklch(0.5 ${userGuessColor.c} ${userGuessColor.h}), #ffffff)` }
                   ].map((s) => (
                     <div key={s.key} className="space-y-3">
-                      <div className="flex justify-between items-center font-mono">
-                        <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{s.label}</span>
+                      <div className="flex justify-between items-center ">
+                        <span className="text-xs text-muted-foreground">{s.label}</span>
                         <span className="text-xs font-bold text-primary">
                           {s.key === 'h' ? Math.round(s.value) : s.value.toFixed(2)}
                           {s.unit}
@@ -465,7 +465,7 @@ const CircleMemoryTest: React.FC = () => {
 
                 <Button 
                   onClick={handleValidateRound} 
-                  className="w-full rounded-full h-14 font-mono uppercase tracking-[0.2em] shadow-xl bg-primary text-primary-foreground"
+                  className="w-full rounded-full h-14 shadow-xl bg-primary text-primary-foreground"
                 >
                   {t.validate}
                 </Button>
@@ -476,12 +476,12 @@ const CircleMemoryTest: React.FC = () => {
             {gameState === 'round_result' && (
               <div className="text-center w-full max-w-sm">
                 <div className="bg-secondary/20 rounded-3xl p-6 mb-8 border border-border/50">
-                  <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2">{t.roundResult(round)}</p>
-                  <p className="text-4xl font-black font-mono text-primary mb-1">{currentRoundScore}%</p>
-                  <p className="text-[10px] font-mono text-muted-foreground uppercase">{t.colorAccuracy}</p>
+                  <p className="text-xs text-muted-foreground mb-2">{t.roundResult(round)}</p>
+                  <p className="text-4xl font-black text-primary mb-1 font-display">{currentRoundScore}%</p>
+                  <p className="text-xs text-muted-foreground ">{t.colorAccuracy}</p>
                 </div>
                 
-                <Button onClick={handleNextRound} className="w-full rounded-full h-14 font-mono uppercase tracking-widest shadow-lg">
+                <Button onClick={handleNextRound} className="w-full rounded-full h-14 shadow-lg">
                   {round < DIFFICULTY_SETTINGS[difficulty].rounds ? t.nextRound : t.seeFinal} <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
@@ -491,8 +491,8 @@ const CircleMemoryTest: React.FC = () => {
             {gameState === 'result' && (
               <div className="text-center w-full max-w-md">
                 <Trophy className={cn("h-16 w-16 mx-auto mb-6", (finalScore || 0) > 85 ? "text-yellow-500" : "text-muted-foreground/40")} />
-                <h2 className="text-3xl font-black font-mono uppercase mb-2">{t.finalScore}</h2>
-                <p className="text-6xl font-black font-mono text-primary mb-8">{finalScore}%</p>
+                <h2 className="text-3xl font-black mb-2">{t.finalScore}</h2>
+                <p className="text-6xl font-black text-primary mb-8 font-display">{finalScore}%</p>
                 
                 <div className="grid grid-cols-5 gap-2 mb-10">
                   {roundScores.map((s, i) => (
@@ -505,7 +505,7 @@ const CircleMemoryTest: React.FC = () => {
                           className="absolute bottom-0 left-0 right-0 bg-primary/40" 
                         />
                       </div>
-                      <span className="text-[8px] font-mono text-muted-foreground uppercase">{t.roundShort}{i+1}</span>
+                      <span className="text-xs text-muted-foreground ">{t.roundShort}{i+1}</span>
                     </div>
                   ))}
                 </div>
@@ -513,7 +513,7 @@ const CircleMemoryTest: React.FC = () => {
                 {finalScore !== null && (
                   <ResultShare slug="circle-memory" score={finalScore} className="mt-10" />
                 )}
-                <Button onClick={initGame} variant="secondary" className="mt-10 rounded-full px-12 h-14 font-mono uppercase tracking-widest">
+                <Button onClick={initGame} variant="secondary" className="mt-10 rounded-full px-12 h-14 ">
                   <RotateCcw className="h-4 w-4 mr-2" /> {c.tryAgain}
                 </Button>
               </div>
@@ -523,7 +523,7 @@ const CircleMemoryTest: React.FC = () => {
         </AnimatePresence>
       </div>
 
-      <div className="w-full flex justify-center items-center gap-12 text-[9px] font-mono text-muted-foreground/50 uppercase tracking-[0.3em]">
+      <div className="w-full flex justify-center items-center gap-12 text-xs text-muted-foreground/50 ">
         <span className="flex items-center gap-2">{t.rounds(DIFFICULTY_SETTINGS[difficulty].rounds)}</span>
         <span className="flex items-center gap-2">{t.perception}</span>
         <span className="flex items-center gap-2">{t.difficulty(t.difficultyLabel[difficulty])}</span>

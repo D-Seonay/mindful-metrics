@@ -1,3 +1,5 @@
+"use client";
+
 
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { StatsOverview } from "@/components/profile/StatsOverview";
