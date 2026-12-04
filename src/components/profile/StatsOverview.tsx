@@ -107,7 +107,7 @@ export function StatsOverview() {
     return (
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <ActivityHeatmap />
-        {[...Array(7)].map((_, i) => (
+        {[...Array(8)].map((_, i) => (
           <Card key={i} className="animate-pulse bg-secondary/20 h-32" />
         ))}
       </div>
@@ -115,7 +115,6 @@ export function StatsOverview() {
   }
 
   const testName = (slug: TestSlug) => getTest(slug)?.name[locale] ?? slug;
-  const formatDate = (date: string) => new Date(date).toLocaleDateString(locale);
 
   // --- Reflex Helpers ---
   const reflexStats = () => {
@@ -348,7 +347,6 @@ export function StatsOverview() {
               columns={[
                 { header: c.level, accessor: (item) => <span className="font-bold">{item.score}</span> },
                 { header: t.difficulty, accessor: (item) => t.difficulties[item.difficulty] ?? item.difficulty },
-                { header: c.date, accessor: (item) => formatDate(item.date) },
               ]}
             />
           </CardContent>
@@ -375,7 +373,6 @@ export function StatsOverview() {
               ]}
               columns={[
                 { header: c.level, accessor: (item) => <span className="font-bold">{item.score}</span> },
-                { header: c.date, accessor: (item) => formatDate(item.date) },
               ]}
             />
           </CardContent>
@@ -402,7 +399,6 @@ export function StatsOverview() {
               ]}
               columns={[
                 { header: c.score, accessor: (item) => <span className="font-bold">{item.score}%</span> },
-                { header: c.date, accessor: (item) => formatDate(item.date) },
               ]}
             />
           </CardContent>
@@ -431,7 +427,6 @@ export function StatsOverview() {
               columns={[
                 { header: t.average, accessor: (item) => `${item.averageTime} ms` },
                 { header: c.accuracy, accessor: (item) => `${item.accuracy}%` },
-                { header: c.date, accessor: (item) => formatDate(item.date) },
               ]}
             />
           </CardContent>

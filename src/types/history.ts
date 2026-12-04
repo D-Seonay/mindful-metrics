@@ -20,7 +20,7 @@ export interface TimePerceptionResult {
 
 export interface AimTrainerResult {
   id: string;
-  mode: 'TIME_ATTACK' | 'PRECISION' | 'cLASSIC'; // Added modes, 'CLASSIC' for backward compatibility
+  mode: 'TIME_ATTACK' | 'PRECISION' | 'CLASSIC'; // 'CLASSIC' only exists in results saved by older versions
   score?: number; // Targets hit (primary metric for Time Attack)
   totalTime: number; // Duration of the session
   averageTimePerTarget: number;

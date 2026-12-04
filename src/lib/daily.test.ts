@@ -20,7 +20,7 @@ describe("daily challenge", () => {
     expect(DAILY_ROTATION).toContain(getDailyTest(new Date(2026, 10, 20)));
   });
 
-  it("never picks the mouse-only test", () => {
+  it("keeps Peripheral Vision out of the rotation", () => {
     expect(DAILY_ROTATION).not.toContain("peripheral-vision");
   });
 });

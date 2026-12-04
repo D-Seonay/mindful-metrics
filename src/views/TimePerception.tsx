@@ -59,6 +59,8 @@ const targetOptions = [5, 10, 15, 30];
 
 export default function TimePerceptionTest() {
   const [targetDuration, setTargetDuration] = useState(10);
+  // Target of the run being shown: the selector can change while a result is on screen.
+  const [playedTarget, setPlayedTarget] = useState(10);
   const [gameState, setGameState] = useState<GameState>('idle');
   const [startTime, setStartTime] = useState<number>(0);
   const [result, setResult] = useState<number>(0);
@@ -82,6 +84,7 @@ export default function TimePerceptionTest() {
       const endTime = performance.now();
       const duration = (endTime - startTime) / 1000;
       setResult(duration);
+      setPlayedTarget(targetDuration);
       setGameState('result');
       playSound('hit');
 
@@ -102,13 +105,13 @@ export default function TimePerceptionTest() {
     }
   }, [gameState, startTime, targetDuration, setHistory, playSound, resetGame]);
 
-  const difference = result - targetDuration;
+  const difference = result - playedTarget;
 
   const getResultMessage = () => {
     const diff = Math.abs(difference);
     if (diff <= 0.1) return t.perfect;
     if (diff <= 0.5) return t.excellent;
-    if (result < targetDuration) return t.tooFast;
+    if (result < playedTarget) return t.tooFast;
     return t.tooSlow;
   };
 

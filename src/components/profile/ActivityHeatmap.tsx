@@ -1,5 +1,5 @@
 import { useMemo, useEffect, useState } from 'react';
-import { eachDayOfInterval, subDays, format, isValid, parseISO, startOfWeek } from 'date-fns';
+import { eachDayOfInterval, subDays, format } from 'date-fns';
 import { enUS, fr } from 'date-fns/locale';
 import { useLocale, useT } from '@/lib/i18n';
 import { useDailyStreak } from '@/hooks/useDailyStreak';

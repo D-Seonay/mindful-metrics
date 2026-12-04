@@ -20,6 +20,8 @@ const translations = {
     averageReaction: "Average reaction",
     hoverToArm: "Hover center to arm",
     returnToCenter: "Return to center",
+    holdToArm: "Press and hold the center",
+    holdAgain: "Hold the center again",
   },
   fr: {
     title: "Vision périphérique",
@@ -29,6 +31,8 @@ const translations = {
     averageReaction: "Réaction moyenne",
     hoverToArm: "Survolez le centre pour armer",
     returnToCenter: "Revenez au centre",
+    holdToArm: "Maintenez le doigt sur le centre",
+    holdAgain: "Maintenez de nouveau le centre",
   },
 };
 
@@ -71,14 +75,21 @@ export default function PeripheralVision() {
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef<number>(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  // On a touchscreen there is no hover: the centre is armed by pressing and holding it.
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    setIsTouch(window.matchMedia('(pointer: coarse)').matches);
+  }, []);
 
   const calculateStats = useCallback(() => {
     const avgTime = reactionTimes.length > 0 
       ? reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length 
       : 0;
     
-    const totalAttempts = TOTAL_TARGETS + falseStarts;
-    const accuracy = totalAttempts > 0 ? (TOTAL_TARGETS / totalAttempts) * 100 : 0;
+    // Hits against false starts so far (a finished run always has TOTAL_TARGETS hits).
+    const totalAttempts = reactionTimes.length + falseStarts;
+    const accuracy = totalAttempts > 0 ? (reactionTimes.length / totalAttempts) * 100 : 0;
     
     return {
       averageTime: Math.round(avgTime),
@@ -189,7 +200,7 @@ export default function PeripheralVision() {
     playSound('shoot'); // subtle pop
   };
 
-  const handleTargetClick = (e: React.MouseEvent) => {
+  const handleTargetClick = (e: React.PointerEvent) => {
     e.stopPropagation(); // prevent triggering other clicks
     if (gameState === 'target_active') {
       const endTime = performance.now();
@@ -239,7 +250,7 @@ export default function PeripheralVision() {
             <div className="flex flex-col">
               <span className="text-xs text-muted-foreground mb-1">{c.accuracy}</span>
               <span className="text-2xl font-bold tabular-nums">
-                {stats.accuracy}%
+                {reactionTimes.length + falseStarts > 0 ? `${stats.accuracy}%` : '--'}
               </span>
             </div>
             <div className="ml-auto flex items-end">
@@ -292,23 +303,26 @@ export default function PeripheralVision() {
               {gameState === 'idle' && (
                 <div className="absolute inset-x-0 top-1/4 flex justify-center pointer-events-none">
                   <p className="text-muted-foreground text-sm animate-pulse">
-                    {t.hoverToArm}
+                    {isTouch ? t.holdToArm : t.hoverToArm}
                   </p>
                 </div>
               )}
               {gameState === 'ready' && (
                 <div className="absolute inset-x-0 top-1/4 flex justify-center pointer-events-none">
                   <p className="text-muted-foreground text-sm ">
-                    {t.returnToCenter}
+                    {isTouch ? t.holdAgain : t.returnToCenter}
                   </p>
                 </div>
               )}
 
               {/* Central Arming Zone */}
               <div 
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 flex items-center justify-center z-10"
-                onMouseEnter={handleCenterEnter}
-                onMouseLeave={handleCenterLeave}
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 flex items-center justify-center z-10 touch-none select-none"
+                onPointerEnter={(e) => { if (e.pointerType !== 'touch') handleCenterEnter(); }}
+                onPointerDown={(e) => { if (e.pointerType === 'touch') handleCenterEnter(); }}
+                // A lifted finger leaves the zone too, so this covers mouse and touch.
+                onPointerLeave={handleCenterLeave}
+                onPointerCancel={handleCenterLeave}
               >
                 {/* Visual indicator of the center */}
                 <div className={cn(
@@ -329,7 +343,7 @@ export default function PeripheralVision() {
                 <button
                   className="absolute w-12 h-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary bg-primary/10 flex items-center justify-center group animate-in zoom-in-50 duration-150"
                   style={{ left: targetPosition.x, top: targetPosition.y }}
-                  onMouseDown={handleTargetClick}
+                  onPointerDown={handleTargetClick}
                 >
                   <div className="w-2 h-2 rounded-full bg-primary group-active:scale-150 transition-transform" />
                   <div className="absolute inset-0 rounded-full border border-primary animate-ping opacity-50" />

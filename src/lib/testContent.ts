@@ -160,7 +160,7 @@ export const TEST_CONTENT: Record<TestSlug, TestContent> = {
   "peripheral-vision": {
     seoTitle: "Peripheral Vision Test: react to targets at the edge of your view",
     seoDescription:
-      "Free peripheral vision test for desktop. Keep your cursor on the center, react to targets that appear around it, and get your average reaction time over 10 targets.",
+      "Free peripheral vision test. Keep your cursor or finger on the center, react to targets that appear around it, and get your average reaction time over 10 targets.",
     steps: {
       en: [
         "Place your cursor on the center point and keep your eyes on it.",
@@ -175,14 +175,14 @@ export const TEST_CONTENT: Record<TestSlug, TestContent> = {
     },
     notes: {
       en: [
-        "This test needs a mouse or trackpad. It cannot be played on a touchscreen.",
+        "On a touchscreen, press and hold the center instead of hovering it, then lift your finger to tap the target.",
         "Leaving the center before the target appears counts as a false start and lowers your accuracy.",
-        "The time includes moving the cursor, so it is longer than a plain reaction time.",
+        "The time includes moving the cursor or your finger, so it is longer than a plain reaction time. Mouse and touch scores are not comparable.",
       ],
       fr: [
-        "Ce test demande une souris ou un pavé tactile. Il n'est pas jouable sur un écran tactile.",
+        "Sur un écran tactile, maintenez le doigt sur le centre au lieu de le survoler, puis levez-le pour toucher la cible.",
         "Quitter le centre avant l'apparition de la cible compte comme un faux départ et fait baisser la précision.",
-        "Le temps inclut le déplacement du curseur : il est donc plus long qu'un simple temps de réaction.",
+        "Le temps inclut le déplacement du curseur ou du doigt : il est donc plus long qu'un simple temps de réaction. Les scores à la souris et au doigt ne sont pas comparables.",
       ],
     },
   },

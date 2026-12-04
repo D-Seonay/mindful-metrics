@@ -11,7 +11,7 @@ class AudioEngine {
     if (typeof window === "undefined") return;
     // Lazy initialization to handle auto-play policy
     try {
-      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (AudioContextClass) {
         this.context = new AudioContextClass();
         this.masterGain = this.context.createGain();

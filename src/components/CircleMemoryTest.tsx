@@ -494,7 +494,10 @@ const CircleMemoryTest: React.FC = () => {
                 <h2 className="text-3xl font-black mb-2">{t.finalScore}</h2>
                 <p className="text-6xl font-black text-primary mb-8 font-display">{finalScore}%</p>
                 
-                <div className="grid grid-cols-5 gap-2 mb-10">
+                <div
+                  className="grid gap-2 mb-10"
+                  style={{ gridTemplateColumns: `repeat(${Math.min(roundScores.length, 5)}, minmax(0, 1fr))` }}
+                >
                   {roundScores.map((s, i) => (
                     <div key={i} className="flex flex-col gap-1">
                       <div className="h-12 w-full bg-secondary/30 rounded-lg relative overflow-hidden border border-border/50">

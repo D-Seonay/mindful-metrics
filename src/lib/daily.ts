@@ -6,8 +6,9 @@ const EPOCH = new Date(2026, 11, 1);
 
 /**
  * Tests the daily challenge rotates through, in order. Everyone gets the same test on
- * the same calendar day. Peripheral Vision is left out on purpose: it needs a mouse
- * cursor held on the centre, so phone players could not keep their streak that day.
+ * the same calendar day. Peripheral Vision is left out for now: its touch controls
+ * are new and have not been tried on real phones, and a broken daily test would cost
+ * phone players their streak. Appending it later shifts the schedule from that day on.
  */
 export const DAILY_ROTATION: TestSlug[] = [
   "reflexes",

@@ -82,6 +82,9 @@ const ColorMemory: React.FC = () => {
   const [userSequence, setUserSequence] = useState<number[]>([]);
   const [activeColor, setActiveColor] = useState<number | null>(null);
   const [palette, setPalette] = useState<OKLCHColor[]>([]);
+  // `baseSpeed` is the player's setting; `speed` is the current pace, which
+  // gets faster during a run and starts again from the setting on the next one.
+  const [baseSpeed, setBaseSpeed] = useState(INITIAL_SPEED);
   const [speed, setSpeed] = useState(INITIAL_SPEED);
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(0);
@@ -143,6 +146,7 @@ const ColorMemory: React.FC = () => {
     const initialPalette = generateOKLCHPalette(4);
     setPalette(initialPalette);
     setScore(0);
+    setSpeed(baseSpeed);
     setSequence([]);
     setUserSequence([]);
     setGameState("SHOWING");
@@ -200,11 +204,6 @@ const ColorMemory: React.FC = () => {
       
       if (!isNaN(num) && num >= 1 && num <= numColors) {
         handleColorClick(num - 1);
-      } else if (key.startsWith('NumPad') && key.length === 7) {
-        const padNum = parseInt(key[6]);
-        if (!isNaN(padNum) && padNum >= 1 && padNum <= numColors) {
-          handleColorClick(padNum - 1);
-        }
       }
     };
 
@@ -247,14 +246,14 @@ const ColorMemory: React.FC = () => {
         <div className="flex items-center gap-4 flex-1 max-w-xs">
           <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">{t.baseSpeed}</span>
           <Slider 
-            value={[speed]} 
+            value={[baseSpeed]} 
             min={300} 
             max={1200} 
             step={50} 
-            onValueChange={(val) => setSpeed(val[0])}
+            onValueChange={(val) => setBaseSpeed(val[0])}
             className="flex-1"
           />
-          <span className="text-xs font-medium text-muted-foreground w-12">{speed}ms</span>
+          <span className="text-xs font-medium text-muted-foreground w-12">{baseSpeed}ms</span>
         </div>
         
         <div className="flex items-center gap-4">
@@ -269,7 +268,7 @@ const ColorMemory: React.FC = () => {
               {(showKeyHints ? t.on : t.off)}
             </Button>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => setSpeed(INITIAL_SPEED)} className="h-8 text-xs font-medium ">
+          <Button variant="ghost" size="sm" onClick={() => setBaseSpeed(INITIAL_SPEED)} className="h-8 text-xs font-medium ">
             {t.resetSpeed}
           </Button>
         </div>
