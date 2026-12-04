@@ -17,39 +17,36 @@ vi.mock('@/hooks/use-toast', () => ({
   }),
 }));
 
+// Without a LocaleProvider the component renders its English strings.
+const startName = /^start test$/i;
+const skipName = /skip memorization/i;
+
 describe('CircleMemoryTest', () => {
   it('skips memorization phase when clicking the skip button', async () => {
     render(<CircleMemoryTest />);
-    
-    // Start game
-    const startButton = screen.getByRole('button', { name: /START_LINK/i });
-    fireEvent.click(startButton);
-    
-    // Should be in memorize phase - check for header
-    expect(screen.getAllByText(/Mem.Buffer.TTL/i).length).toBeGreaterThan(0);
-    
-    // Find and click Skip button explicitly by role and name
-    const skipButton = screen.getByRole('button', { name: /SKIP_BUFFER_MEM/i });
+
+    fireEvent.click(screen.getByRole('button', { name: startName }));
+
+    // Memorize phase: the skip button is offered
+    // (screens cross-fade, so wait for the next one to mount)
+    const skipButton = await screen.findByRole('button', { name: skipName });
     fireEvent.click(skipButton);
-    
-    // Should transition to guess phase
-    // In guess phase, the header text "Mem.Buffer.TTL" should be gone (gameState changed)
-    expect(screen.queryByText(/^Mem.Buffer.TTL$/i)).not.toBeInTheDocument();
-    // In guess phase, we should see "HUE_PARAM"
-    expect(screen.getByText(/HUE_PARAM/i)).toBeInTheDocument();
+
+    // Guess phase: the hue slider is shown and the skip button is gone
+    expect(await screen.findByText(/^hue$/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: skipName })).not.toBeInTheDocument();
   });
 
   it('skips memorization phase when pressing Space key', async () => {
     render(<CircleMemoryTest />);
-    
-    // Start game
-    fireEvent.click(screen.getByRole('button', { name: /START_LINK/i }));
-    
-    // Press Space
+
+    fireEvent.click(screen.getByRole('button', { name: startName }));
+
+    await screen.findByRole('button', { name: skipName });
+
     fireEvent.keyDown(window, { key: ' ', code: 'Space' });
-    
-    // Should transition to guess phase
-    expect(screen.queryByText(/^Mem.Buffer.TTL$/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/HUE_PARAM/i)).toBeInTheDocument();
+
+    expect(await screen.findByText(/^hue$/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: skipName })).not.toBeInTheDocument();
   });
 });

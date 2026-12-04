@@ -6,6 +6,29 @@ import { cn } from '@/lib/utils';
 import type { PerformanceHistory, PeripheralVisionResult } from '@/types/history';
 import { RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ResultShare } from '@/components/ResultShare';
+import { common, useT } from '@/lib/i18n';
+
+const translations = {
+  en: {
+    title: "Peripheral Vision",
+    subtitle: "React to edge targets while holding center",
+    target: "Target",
+    avgTime: "Avg time",
+    averageReaction: "Average reaction",
+    hoverToArm: "Hover center to arm",
+    returnToCenter: "Return to center",
+  },
+  fr: {
+    title: "Vision périphérique",
+    subtitle: "Réagissez aux cibles en bordure en restant au centre",
+    target: "Cible",
+    avgTime: "Temps moyen",
+    averageReaction: "Réaction moyenne",
+    hoverToArm: "Survolez le centre pour armer",
+    returnToCenter: "Revenez au centre",
+  },
+};
 
 type GameState = 'idle' | 'arming' | 'ready' | 'target_active' | 'finished';
 
@@ -40,6 +63,8 @@ export default function PeripheralVision() {
   
   const [history, setHistory] = useLocalStorage<PerformanceHistory>('performance-history', initialHistory);
   const { playSound } = useSoundSystem();
+  const t = useT(translations);
+  const c = useT(common);
   
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef<number>(0);
@@ -195,25 +220,25 @@ export default function PeripheralVision() {
         {/* Header & HUD */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl font-bold mb-1 font-mono tracking-tight uppercase">Peripheral Vision</h1>
-            <p className="text-sm text-muted-foreground font-mono tracking-widest uppercase">React to edge targets while holding center</p>
+            <h1 className="text-2xl font-bold mb-1 font-mono tracking-tight uppercase">{t.title}</h1>
+            <p className="text-sm text-muted-foreground font-mono tracking-widest uppercase">{t.subtitle}</p>
           </div>
 
           <div className="flex justify-between sm:justify-start items-center gap-4 sm:gap-12 font-mono w-full sm:w-auto">
             <div className="flex flex-col">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Target</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.target}</span>
               <span className="text-2xl font-bold tabular-nums">
                 {currentTarget}/{TOTAL_TARGETS}
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Avg Time</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.avgTime}</span>
               <span className="text-2xl font-bold tabular-nums text-primary">
                 {stats.averageTime}ms
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Accuracy</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.accuracy}</span>
               <span className="text-2xl font-bold tabular-nums">
                 {stats.accuracy}%
               </span>
@@ -226,7 +251,7 @@ export default function PeripheralVision() {
                 className="h-8 px-3 text-xs font-mono text-muted-foreground hover:text-foreground"
               >
                 <RotateCcw className="h-3 w-3 mr-2" />
-                RESTART
+                {c.restart.toUpperCase()}
               </Button>
             </div>
           </div>
@@ -244,20 +269,21 @@ export default function PeripheralVision() {
         >
           {gameState === 'finished' ? (
             /* Results Screen */
-            <div className="absolute inset-0 flex items-center justify-center animate-in fade-in zoom-in duration-500">
-              <div className="text-center p-6 sm:p-12">
+            <div className="absolute inset-0 flex overflow-y-auto animate-in fade-in zoom-in duration-500">
+              <div className="m-auto text-center p-6 sm:p-12">
                 <div className="grid grid-cols-2 gap-8 sm:gap-12 mb-12">
                   <div className="space-y-2">
-                    <div className="text-xs text-muted-foreground uppercase tracking-widest font-mono">Average Reaction</div>
+                    <div className="text-xs text-muted-foreground uppercase tracking-widest font-mono">{t.averageReaction}</div>
                     <div className="text-4xl sm:text-6xl font-bold text-primary font-mono tabular-nums">{stats.averageTime}ms</div>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-xs text-muted-foreground uppercase tracking-widest font-mono">Accuracy</div>
+                    <div className="text-xs text-muted-foreground uppercase tracking-widest font-mono">{c.accuracy}</div>
                     <div className="text-4xl sm:text-6xl font-bold font-mono tabular-nums">{stats.accuracy}%</div>
                   </div>
                 </div>
-                <Button onClick={resetGame} size="lg" className="rounded-full px-8 font-mono uppercase tracking-widest">
-                  Try Again
+                <ResultShare slug="peripheral-vision" score={stats.averageTime} className="mt-10" />
+                <Button onClick={resetGame} size="lg" variant="secondary" className="mt-10 rounded-full px-8 font-mono uppercase tracking-widest">
+                  {c.tryAgain}
                 </Button>
               </div>
             </div>
@@ -267,14 +293,14 @@ export default function PeripheralVision() {
               {gameState === 'idle' && (
                 <div className="absolute inset-x-0 top-1/4 flex justify-center pointer-events-none">
                   <p className="text-zinc-500 font-mono text-sm tracking-widest uppercase animate-pulse">
-                    Hover center to arm
+                    {t.hoverToArm}
                   </p>
                 </div>
               )}
               {gameState === 'ready' && (
                 <div className="absolute inset-x-0 top-1/4 flex justify-center pointer-events-none">
                   <p className="text-zinc-500 font-mono text-sm tracking-widest uppercase">
-                    Return to center
+                    {t.returnToCenter}
                   </p>
                 </div>
               )}

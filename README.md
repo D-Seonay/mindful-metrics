@@ -1,66 +1,45 @@
 # Mindful Metrics
 
-A simple web application to test and track your reflexes and typing speed. This project is built with Vite, React, TypeScript, and shadcn/ui.
-
-## Project Vision
-
-Mindful Metrics aims to provide an intuitive and engaging platform for users to enhance their cognitive performance through interactive tests and detailed progress tracking. Our goal is to empower users to understand and improve their reaction times, typing speed, and overall mental agility.
+Eight quick browser tests for your reflexes, typing speed, aim, memory and color vision. Each run ends with a grade and a challenge link you can send to a friend.
 
 ## Features
 
-- **Reflex Test**: Test your reaction time. The application will calculate the average of 5 tests.
-- **Typing Test**: Test your typing speed. You can choose between different modes:
-  - **Time**: Test for a specific duration (15s, 30s, 60s, 120s).
-  - **Words**: Type a specific number of words (10, 25, 50, 100).
-- **Performance Tracking**: A dedicated page to view your history, statistics, and progress for both the reflex and typing tests.
-- **Language Selection**: The typing test supports both English and French.
-- **Color Sensitivity Test**: Test your ability to differentiate subtle color nuances with various difficulty levels.
-- **Light/Dark Mode**: The application supports both light and dark themes.
-- **Data Export**: You can save your entire performance history as a JSON file.
+- **Eight tests**: reaction time, typing speed, aim trainer, color memory, time perception, peripheral vision, circle memory and color sensitivity.
+- **Shareable results**: every result gets a grade (S to D), and a link such as `/r/reflexes/212` with its own preview image. Opening the link shows the score to beat and starts the same test in challenge mode.
+- **English and French**: the interface follows the browser language and can be switched from the header.
+- **Local profile**: history, streak and activity heatmap are stored in the browser (localStorage). There are no accounts and no backend. History can be exported as JSON.
+- **Installable**: ships a web app manifest and a service worker.
 
-## Contributing
+The "better than about X %" line shown for reaction time and typing is an estimate from a normal distribution built on commonly cited averages (see `src/lib/tests.ts`). It is not measured from this app's players.
 
-We welcome contributions! If you're interested in improving Mindful Metrics, please feel free to fork the repository and submit pull requests. Ensure your code adheres to the existing style and conventions, and includes appropriate tests.
+## Getting started
 
-## Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [npm](https://www.npmjs.com/)
-
-### Installation
-
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/D-Seonay/mindful-metrics.git
-   ```
-2. Navigate to the project directory:
-   ```sh
-   cd mindful-metrics
-   ```
-3. Install the dependencies:
-   ```sh
-   npm install
-   ```
-
-### Running the Application
-
-To start the development server, run:
+Requires [Node.js](https://nodejs.org/) 20 or newer.
 
 ```sh
-npm run dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-The application will be available at `http://localhost:5173`.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm test` | Run the unit tests (Vitest) |
+| `npm run typecheck` | Type-check with TypeScript |
+| `npm run lint` | Lint with ESLint |
 
-## Technologies Used
+Set `NEXT_PUBLIC_SITE_URL` when the site is served from a domain other than `https://mindful-metrics.vercel.app`; it is used for canonical URLs, the sitemap and share images.
 
-- [Vite](https://vitejs.dev/)
-- [React](https://reactjs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [shadcn/ui](https://ui.shadcn.com/)
-- [Recharts](https://recharts.org/)
-- [React Router](https://reactrouter.com/)
-- [Lucide React](https://lucide.dev/guide/packages/lucide-react) for icons.
+## Project layout
+
+- `src/app` — routes (one folder per test, `/profile`, and `/r/[test]/[score]` for challenge links).
+- `src/views` — the test screens.
+- `src/lib/tests.ts` — the registry of tests: names, grade thresholds and score formatting.
+- `src/lib/i18n.tsx` — locale provider and the `useT` hook. Each screen keeps its own `{ en, fr }` dictionary.
+- `src/components/ResultShare.tsx` — grade, share buttons and challenge banner.
+
+## Tech stack
+
+[Next.js](https://nextjs.org/) (App Router), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), [Serwist](https://serwist.pages.dev/) and [Vitest](https://vitest.dev/).

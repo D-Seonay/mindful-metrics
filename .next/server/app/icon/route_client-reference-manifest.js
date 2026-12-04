@@ -1,1 +1,0 @@
-globalThis.__RSC_MANIFEST=(globalThis.__RSC_MANIFEST||{});globalThis.__RSC_MANIFEST["/icon/route"]={"moduleLoading":{"prefix":"/_next/"},"ssrModuleMapping":{},"edgeSSRModuleMapping":{},"clientModules":{},"entryCSSFiles":{"/Users/seonay/Repositories/PERSO/lovable/mindful-metrics/.worktrees/avatar-profile/src/app/icon/route":[]},"rscModuleMapping":{},"edgeRscModuleMapping":{}};

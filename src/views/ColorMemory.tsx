@@ -14,6 +14,47 @@ import {
 } from "@/lib/colorSensitivityUtils";
 import { PerformanceHistory, ColorMemoryResult } from "@/types/history";
 import { RotateCcw, Play, Brain, Sparkles, Trophy, Zap } from "lucide-react";
+import { ResultShare } from "@/components/ResultShare";
+import { common, useT } from "@/lib/i18n";
+
+const translations = {
+  en: {
+    baseSpeed: "Base speed",
+    hints: "Hints",
+    on: "On",
+    off: "Off",
+    resetSpeed: "Reset speed",
+    sequence: "Sequence",
+    highScore: "High score",
+    title: "Color Memory",
+    instructions: "Watch the sequence of colors and repeat it. The grid expands at level 10.",
+    levelReached: "Level reached",
+    personalBest: "Personal best",
+    watching: "Watching sequence...",
+    yourTurn: "Your turn",
+    colorLabel: (n: number) => `Color ${n}`,
+    newBest: "New personal best!",
+    reached: (n: number) => `You reached level ${n}!`,
+  },
+  fr: {
+    baseSpeed: "Vitesse de base",
+    hints: "Indices",
+    on: "Oui",
+    off: "Non",
+    resetSpeed: "Vitesse par défaut",
+    sequence: "Séquence",
+    highScore: "Meilleur score",
+    title: "Mémoire des couleurs",
+    instructions: "Observez la séquence de couleurs et répétez-la. La grille s'agrandit au niveau 10.",
+    levelReached: "Niveau atteint",
+    personalBest: "Record personnel",
+    watching: "Observez la séquence...",
+    yourTurn: "À vous de jouer",
+    colorLabel: (n: number) => `Couleur ${n}`,
+    newBest: "Nouveau record personnel !",
+    reached: (n: number) => `Vous avez atteint le niveau ${n} !`,
+  },
+};
 
 // Types
 type GameState = "IDLE" | "SHOWING" | "PLAYING" | "FINISHED";
@@ -46,6 +87,8 @@ const ColorMemory: React.FC = () => {
   
   const { toast } = useToast();
   const { playSound, playNote } = useSoundSystem();
+  const t = useT(translations);
+  const c = useT(common);
 
   const gridSize = score >= 10 ? 3 : 2;
   const numColors = score >= 10 ? 9 : 4;
@@ -183,8 +226,8 @@ const ColorMemory: React.FC = () => {
     if (score > highScore) {
       setHighScore(score);
       toast({
-        title: "NEW PERSONAL BEST!",
-        description: `You reached level ${score}!`,
+        title: t.newBest.toUpperCase(),
+        description: t.reached(score),
       });
     }
   };
@@ -200,7 +243,7 @@ const ColorMemory: React.FC = () => {
         (gameState === "SHOWING" || gameState === "PLAYING") ? "opacity-0 pointer-events-none scale-95" : "opacity-100 scale-100"
       )}>
         <div className="flex items-center gap-4 flex-1 max-w-xs">
-          <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest whitespace-nowrap">Base Speed</span>
+          <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest whitespace-nowrap">{t.baseSpeed}</span>
           <Slider 
             value={[speed]} 
             min={300} 
@@ -214,18 +257,18 @@ const ColorMemory: React.FC = () => {
         
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 mr-4">
-            <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest">Hints</span>
+            <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest">{t.hints}</span>
             <Button 
               variant={showKeyHints ? "secondary" : "ghost"} 
               size="sm" 
               onClick={() => setShowKeyHints(!showKeyHints)}
               className="h-7 text-[10px]"
             >
-              {showKeyHints ? "ON" : "OFF"}
+              {(showKeyHints ? t.on : t.off).toUpperCase()}
             </Button>
           </div>
           <Button variant="ghost" size="sm" onClick={() => setSpeed(INITIAL_SPEED)} className="h-8 text-[10px] font-medium uppercase tracking-wider">
-            RESET SPEED
+            {t.resetSpeed}
           </Button>
         </div>
       </div>
@@ -233,14 +276,14 @@ const ColorMemory: React.FC = () => {
       {/* HUD Stats */}
       <div className="flex justify-between sm:justify-start gap-4 sm:gap-12 mb-8 items-end">
         <div className="flex flex-col">
-          <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Level</span>
+          <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{c.level}</span>
           <span className="text-xl md:text-2xl font-bold tabular-nums text-primary">
             {score}
           </span>
         </div>
         <div className="flex flex-col flex-1 max-w-[200px]">
           <div className="flex justify-between mb-1">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">Sequence</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">{t.sequence}</span>
             <span className="text-[10px] font-bold tabular-nums">
               {userSequence.length}/{sequence.length}
             </span>
@@ -248,7 +291,7 @@ const ColorMemory: React.FC = () => {
           <Progress value={progress} className="h-1.5" />
         </div>
         <div className="flex flex-col">
-          <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">High Score</span>
+          <span className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{t.highScore}</span>
           <span className="text-xl md:text-2xl font-bold tabular-nums text-muted-foreground">
             {highScore}
           </span>
@@ -261,7 +304,7 @@ const ColorMemory: React.FC = () => {
             className="h-8 px-2 md:px-3 text-[10px] md:text-xs text-muted-foreground hover:text-foreground"
           >
             <RotateCcw className="h-3 w-3 mr-1 md:mr-2" />
-            RESTART
+            {c.restart.toUpperCase()}
           </Button>
         </div>
       </div>
@@ -277,12 +320,12 @@ const ColorMemory: React.FC = () => {
             >
               <div className="max-w-md text-center px-6">
                 <Brain className="h-16 w-16 text-primary mx-auto mb-6 opacity-50" />
-                <h2 className="text-2xl font-bold tracking-tight uppercase mb-4">Color Memory</h2>
+                <h2 className="text-2xl font-bold tracking-tight uppercase mb-4">{t.title}</h2>
                 <p className="text-sm text-muted-foreground uppercase tracking-widest leading-relaxed mb-8">
-                  Watch the sequence of colors and repeat it. The grid expands at level 10.
+                  {t.instructions}
                 </p>
                 <Button onClick={startGame} size="lg" className="rounded-full px-12 h-16 text-lg uppercase tracking-[0.2em] shadow-2xl">
-                  <Play className="mr-2 h-5 w-5" /> START TEST
+                  <Play className="mr-2 h-5 w-5" /> {c.startTest}
                 </Button>
               </div>
             </motion.div>
@@ -298,16 +341,17 @@ const ColorMemory: React.FC = () => {
                 <Trophy className="h-16 w-16 text-primary mx-auto mb-6" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-12">
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">Level Reached</div>
+                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.levelReached}</div>
                     <div className="text-4xl sm:text-7xl font-bold text-primary tabular-nums">{score}</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">Personal Best</div>
+                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{t.personalBest}</div>
                     <div className="text-2xl sm:text-5xl font-bold tabular-nums text-muted-foreground">{highScore}</div>
                   </div>
                 </div>
-                <Button onClick={startGame} size="lg" className="rounded-full px-8 uppercase tracking-widest">
-                  TRY AGAIN
+                <ResultShare slug="color-memory" score={score} className="mt-10" />
+                <Button onClick={startGame} size="lg" variant="secondary" className="mt-10 rounded-full px-8 uppercase tracking-widest">
+                  {c.tryAgain}
                 </Button>
               </div>
             </motion.div>
@@ -330,7 +374,7 @@ const ColorMemory: React.FC = () => {
                   exit={{ opacity: 0, y: -10 }}
                   className="flex items-center gap-2 text-primary text-xs uppercase tracking-[0.3em] animate-pulse"
                 >
-                  <Sparkles className="h-4 w-4" /> WATCHING SEQUENCE...
+                  <Sparkles className="h-4 w-4" /> {t.watching}
                 </motion.div>
               )}
               {gameState === "PLAYING" && (
@@ -341,7 +385,7 @@ const ColorMemory: React.FC = () => {
                   exit={{ opacity: 0, y: -10 }}
                   className="text-muted-foreground text-xs uppercase tracking-[0.3em]"
                 >
-                   YOUR TURN
+                   {t.yourTurn}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -380,7 +424,7 @@ const ColorMemory: React.FC = () => {
                     {index + 1}
                   </span>
                 )}
-                <span className="sr-only">Color {index + 1}</span>
+                <span className="sr-only">{t.colorLabel(index + 1)}</span>
               </motion.button>
             ))}
           </motion.div>

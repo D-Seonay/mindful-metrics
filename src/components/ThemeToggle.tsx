@@ -10,9 +10,32 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useT } from '@/lib/i18n';
+
+const translations = {
+  en: {
+    toggleMode: "Toggle light/dark mode",
+    selectTheme: "Select color theme",
+    default: "Default",
+    blue: "Blue",
+    green: "Green",
+    orange: "Orange",
+    purple: "Purple",
+  },
+  fr: {
+    toggleMode: "Basculer entre le mode clair et le mode sombre",
+    selectTheme: "Choisir un thème de couleur",
+    default: "Par défaut",
+    blue: "Bleu",
+    green: "Vert",
+    orange: "Orange",
+    purple: "Violet",
+  },
+};
 
 export function ThemeToggle() {
   const { setTheme, theme, resolvedTheme } = useTheme();
+  const t = useT(translations);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -46,31 +69,31 @@ export function ThemeToggle() {
       >
         <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
         <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-        <span className="sr-only">Toggle light/dark mode</span>
+        <span className="sr-only">{t.toggleMode}</span>
       </Button>
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg">
             <Palette className="h-4 w-4" />
-            <span className="sr-only">Select color theme</span>
+            <span className="sr-only">{t.selectTheme}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={() => setTheme('light')}>
-            Default
+            {t.default}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setTheme('blue')}>
-            Blue
+            {t.blue}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setTheme('green')}>
-            Green
+            {t.green}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setTheme('orange')}>
-            Orange
+            {t.orange}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setTheme('purple')}>
-            Purple
+            {t.purple}
           </DropdownMenuItem>
         </DropdownMenuContent>
     </DropdownMenu>

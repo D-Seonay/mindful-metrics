@@ -8,6 +8,8 @@ import type { PerformanceHistory, TypingResult } from '@/types/history';
 import { RotateCcw, Timer, Pilcrow } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { ResultShare } from '@/components/ResultShare';
+import { useLocale } from '@/lib/i18n';
 
 type GameState = 'idle' | 'typing' | 'finished';
 type Language = 'fr' | 'en';
@@ -38,6 +40,10 @@ const translations = {
     restartHint: "Appuyez sur <kbd class=\"px-2 py-1 rounded bg-secondary font-mono text-sm\">Tab</kbd> pour recommencer",
     startTyping: "Commencez à taper pour lancer le chronomètre",
     punctuation: "Ponctuation",
+    modeTime: "Temps",
+    modeWords: "Mots",
+    clickToFocus: "Cliquez pour reprendre",
+    textLanguage: "Langue du texte",
   },
   en: {
     title: "Typing Speed Test",
@@ -52,6 +58,10 @@ const translations = {
     restartHint: "Press <kbd class=\"px-2 py-1 rounded bg-secondary font-mono text-sm\">Tab</kbd> to restart",
     startTyping: "Start typing to begin the timer",
     punctuation: "Punctuation",
+    modeTime: "Time",
+    modeWords: "Words",
+    clickToFocus: "Click to focus",
+    textLanguage: "Text language",
   },
 };
 
@@ -59,6 +69,8 @@ const timeOptions = [15, 30, 60, 120];
 const wordOptions = [10, 25, 50, 100];
 
 export default function TypingTest() {
+  const { locale } = useLocale();
+  // `language` is the language of the text to type; the interface follows `locale`.
   const [language, setLanguage] = useState<Language>('fr');
   const [testMode, setTestMode] = useState<TestMode>('time');
   const [timeOption, setTimeOption] = useState(30);
@@ -239,6 +251,11 @@ export default function TypingTest() {
     inputRef.current?.focus();
   }, []);
 
+  // Start with a text in the interface language; the FR/EN buttons still override it.
+  useEffect(() => {
+    setLanguage(locale);
+  }, [locale]);
+
   useEffect(() => {
     return () => stopTimer();
   }, [stopTimer]);
@@ -250,7 +267,7 @@ export default function TypingTest() {
     return `${minutes}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const t = translations[language];
+  const t = translations[locale];
 
   return (
     
@@ -260,7 +277,7 @@ export default function TypingTest() {
           "flex flex-wrap items-center justify-between gap-2 sm:gap-4 mb-12 p-2 rounded-xl bg-secondary/20 border border-border/50 transition-opacity duration-300",
           gameState === 'typing' ? "opacity-0 pointer-events-none" : "opacity-100"
         )}>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1" role="group" aria-label={t.textLanguage} title={t.textLanguage}>
             <Button 
               variant={language === 'fr' ? 'secondary' : 'ghost'} 
               size="sm" 
@@ -285,11 +302,11 @@ export default function TypingTest() {
             <ToggleGroup type="single" value={testMode} onValueChange={(value: TestMode) => value && setTestMode(value)} className="bg-transparent">
               <ToggleGroupItem value="time" className="h-8 px-3 text-xs font-mono data-[state=on]:bg-secondary">
                 <Timer className="h-3 w-3 mr-2" />
-                TIME
+                {t.modeTime.toUpperCase()}
               </ToggleGroupItem>
               <ToggleGroupItem value="words" className="h-8 px-3 text-xs font-mono data-[state=on]:bg-secondary">
                 <Pilcrow className="h-3 w-3 mr-2" />
-                WORDS
+                {t.modeWords.toUpperCase()}
               </ToggleGroupItem>
             </ToggleGroup>
 
@@ -373,8 +390,9 @@ export default function TypingTest() {
                   <div className="text-4xl font-bold tabular-nums">{elapsedTime.toFixed(1)}s</div>
                 </div>
               </div>
-              <div className="mt-12 flex flex-col items-center gap-4">
-                <Button onClick={resetGame} size="lg" className="rounded-full px-8 font-mono">
+              <ResultShare slug="typing" score={stats.wpm} className="mt-10" />
+              <div className="mt-10 flex flex-col items-center gap-4">
+                <Button onClick={resetGame} size="lg" variant="secondary" className="rounded-full px-8 font-mono">
                   {t.restart.toUpperCase()}
                 </Button>
                 <p className="text-xs text-muted-foreground font-mono" dangerouslySetInnerHTML={{ __html: t.restartHint }}></p>
@@ -422,7 +440,7 @@ export default function TypingTest() {
               {!isFocused && (
                 <div className="absolute inset-0 flex items-center justify-center z-10">
                   <div className="bg-background/80 backdrop-blur-sm px-6 py-3 rounded-full border border-border shadow-xl">
-                    <p className="text-sm font-mono tracking-widest uppercase">Click to Focus</p>
+                    <p className="text-sm font-mono tracking-widest uppercase">{t.clickToFocus}</p>
                   </div>
                 </div>
               )}
