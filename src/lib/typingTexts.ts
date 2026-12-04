@@ -43,7 +43,7 @@ export function getRandomText(
   const langTexts = typingTexts[lang];
   let text = langTexts[Math.floor(Math.random() * langTexts.length)];
   if (!includePunctuation) {
-    text = text.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "");
+    text = text.replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, "");
   }
   return text;
 }
@@ -56,7 +56,7 @@ export function getRandomWords(
   const langTexts = typingTexts[lang];
   let allWords = langTexts.join(" ").split(" ");
   if (!includePunctuation) {
-    allWords = allWords.map(word => word.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, ""));
+    allWords = allWords.map(word => word.replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, ""));
   }
   let result = "";
   for (let i = 0; i < count; i++) {

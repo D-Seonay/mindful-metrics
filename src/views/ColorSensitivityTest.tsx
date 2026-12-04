@@ -70,6 +70,7 @@ const ColorSensitivityTest: React.FC = () => {
   const [gameResult, setGameResult] = useState(0);
   const [boardShake, setBoardShake] = useState(false);
   const [isPulsing, setIsPulsing] = useState(false);
+  const savedRef = useRef(false);
   const [wrongClickIndex, setWrongClickIndex] = useState<number | null>(null);
 
   const [difficulty, setDifficulty] = useState<Difficulty>("normal");
@@ -95,18 +96,24 @@ const ColorSensitivityTest: React.FC = () => {
   );
 
   useEffect(() => {
-    if (isGameOver && gameResult > 0) {
-      const newResult: ColorSensitivityResult = {
-        id: Date.now().toString(),
-        score: gameResult,
-        difficulty: difficulty,
-        date: new Date().toISOString(),
-      };
-      setHistory((prevHistory) => ({
-        ...prevHistory,
-        colorSensitivity: [newResult, ...(prevHistory.colorSensitivity || [])].slice(0, 100),
-      }));
+    // Save each finished run once, including runs that end at level 0.
+    if (!isGameOver) {
+      savedRef.current = false;
+      return;
     }
+    if (savedRef.current) return;
+    savedRef.current = true;
+
+    const newResult: ColorSensitivityResult = {
+      id: Date.now().toString(),
+      score: gameResult,
+      difficulty: difficulty,
+      date: new Date().toISOString(),
+    };
+    setHistory((prevHistory) => ({
+      ...prevHistory,
+      colorSensitivity: [newResult, ...(prevHistory.colorSensitivity || [])].slice(0, 100),
+    }));
   }, [isGameOver, gameResult, difficulty, setHistory]);
 
   const generateLevel = useCallback(() => {
@@ -150,26 +157,24 @@ const ColorSensitivityTest: React.FC = () => {
     }
   }, []);
 
+  // The countdown must not depend on the score: restarting the interval on every
+  // correct click would freeze the clock for anyone clicking faster than once a second.
   useEffect(() => {
-    if (isGameStarted && !isGameOver && difficulty !== "facile") {
-      timerRef.current = setInterval(() => {
-        setTimeLeft((prevTime) => {
-          if (prevTime <= 1) {
-            clearInterval(timerRef.current!);
-            setIsGameOver(true);
-            setGameResult(score);
-            return 0;
-          }
-          return prevTime - 1;
-        });
-      }, 1000);
-    } else if (timerRef.current) {
-      clearInterval(timerRef.current);
+    if (!isGameStarted || isGameOver || difficulty === "facile") return;
+    const interval = setInterval(() => {
+      setTimeLeft((prevTime) => Math.max(0, prevTime - 1));
+    }, 1000);
+    timerRef.current = interval;
+    return () => clearInterval(interval);
+  }, [isGameStarted, isGameOver, difficulty]);
+
+  // Out of time (the clock ran down, or a penalty emptied it): the run is over.
+  useEffect(() => {
+    if (isGameStarted && !isGameOver && difficulty !== "facile" && timeLeft <= 0) {
+      setIsGameOver(true);
+      setGameResult(score);
     }
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isGameStarted, isGameOver, score, difficulty]);
+  }, [timeLeft, isGameStarted, isGameOver, difficulty, score]);
 
   useEffect(() => {
     if (isGameStarted && !isGameOver) {
