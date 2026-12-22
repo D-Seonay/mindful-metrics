@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Hanken_Grotesk } from "next/font/google";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/Providers";
@@ -57,6 +58,7 @@ export default function RootLayout({
         </Providers>
         <Analytics />
         <SpeedInsights />
+        <Script defer src="https://stats.seonay.eu/insight.js" data-website-id="1d38485b-05b6-42f7-a705-b19669df65bb" data-domains="mindful-metrics.seonay.com" strategy="afterInteractive" />
       </body>
     </html>
   );
